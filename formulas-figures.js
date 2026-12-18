@@ -2,6 +2,8 @@ const wrap=body=>'<svg viewBox="0 0 340 210" role="img" aria-label="Illustration
 const line=(x1,y1,x2,y2,cls='shape')=>'<line class="'+cls+'" x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'"/>';
 const txt=(x,y,t)=>'<text x="'+x+'" y="'+y+'">'+t+'</text>';
 window.FORMULA_FIGURES={
+cylinder:wrap('<ellipse class="shape" cx="170" cy="50" rx="78" ry="20"/><ellipse class="shape" cx="170" cy="165" rx="78" ry="20"/><path class="shape" d="M92 50 V165 M248 50 V165"/>'+txt(255,112,"h")+txt(180,45,"r")),
+
 right:wrap('<path class="shape" d="M65 175 L65 30 L270 175 Z"/><path class="shape" d="M65 155 h20 v20"/>'+txt(45,25,'A')+txt(45,194,'B')+txt(275,194,'C')+txt(12,108,'height')+txt(140,198,'base')+txt(170,93,'hypotenuse')),
 similar:wrap('<path class="shape" d="M20 170 L105 35 L190 170 Z M220 170 L266 95 L312 170 Z"/>'+txt(95,25,'A')+txt(12,188,'B')+txt(185,188,'C')+txt(260,85,'D')+txt(213,188,'E')+txt(308,188,'F')),
 bpt:wrap('<path class="shape" d="M40 180 L165 20 L290 180 Z"/>'+line(100,103,226,103)+txt(160,16,'A')+txt(24,192,'B')+txt(292,192,'C')+txt(80,98,'D')+txt(231,98,'E')+txt(144,96,'DE ∥ BC')),
