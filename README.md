@@ -9,7 +9,7 @@ Practice original chapter-wise multiple-choice questions, request a hint, reveal
 After GitHub Pages is enabled, visit: https://arjeet18.github.io/boardmaths-10/
 
 ## Current features
-- 15 original starter questions across 15 Class 10 Maths chapters
+- 15 original starter questions across 13 Class 10 Maths chapters
 - Chapter and difficulty filters
 - Hints and step-by-step explanations
 - First-try accuracy and attempt count, saved locally
