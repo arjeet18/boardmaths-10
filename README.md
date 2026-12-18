@@ -8,6 +8,10 @@ Practice original chapter-wise multiple-choice questions, request a hint, reveal
 
 After GitHub Pages is enabled, visit: https://arjeet18.github.io/boardmaths-10/
 
+## Board Exam Speed Tracker
+
+The practice page has an optional per-question stopwatch for students solving in their physical notebooks. Choose a target (or none), start, stop and save, then mark whether your answer was correct. It shows the last time, fastest saved time and number of attempts for that question. Results stay in browser localStorage; changing questions stops an unfinished clock without saving it. This is a practice tool, not an official board-exam timing benchmark. The timer measures elapsed wall time while running, including time spent away from the tab.
+
 ## Virtual Maths Notebook
 
 Choose **Open full notebook solution** under any question to open a dedicated notebook page with ruled-paper styling, progressive worked steps, a teacher explanation panel, and a finger/stylus/mouse scratchpad. Students can print the completed typed solution (or save as PDF through their browser) and export their handwritten drawing as a PNG. The scratchpad is temporary and does not automatically recognise or grade handwriting. Each of the 15 starter questions now has a dedicated method, expanded exam-style steps, per-step teacher guidance and a common-mistake warning. Worked steps are curated per question; the teacher panel provides step guidance, not live AI tutoring.
