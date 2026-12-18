@@ -33,3 +33,11 @@ window.FORMULA_CARDS.push(...[["Real Numbers","Fundamental Theorem of Arithmetic
 // Labelled figures on foundational cards too.
 const foundationalFigures={"Basic Proportionality Theorem":"bpt","Pythagoras Theorem":"right","Distance Formula":"coords","Section Formula":"coords","Midpoint":"coords","Trigonometric Ratios":"right","Height and Distance":"height","Tangent Radius Theorem":"tangent","Tangents from an External Point":"tangent","Area and Circumference":"ring","Sector Area":"sector","Cylinder":"cylinder","Cone":"cone","Sphere and Hemisphere":"sphere"};
 window.FORMULA_CARDS.forEach(card=>{if(!card.figure&&foundationalFigures[card.title])card.figure=foundationalFigures[card.title]});
+
+window.FORMULA_CARDS.push(...[
+["Circles","Radius to Tangent","OT ⟂ PT at contact point T; ∠OTP = 90°.","The radius and tangent form a right angle.","tangent"],
+["Circles","Two Tangents: Equal Lengths","From external point P, PA = PB for tangents touching at A and B.","Use the two equal tangent segments.","tangent"],
+["Circles","Right Triangle with Tangent","OP² = OT² + PT², so PT = √(OP²−r²).","Only valid when P lies outside the circle.","tangent"],
+["Circles","Angle Between Tangents","∠APB + ∠AOB = 180° for tangents PA and PB touching at A and B.","The quadrilateral OAPB has two right angles.","tangent"],
+["Circles","Tangent–Chord Contact","A tangent touches a circle at exactly one point; a secant intersects it at two distinct points.","Distinguish tangent and secant in the diagram.","tangent"]
+].map(([chapter,title,formula,tip,figure],i)=>({id:80+i,chapter,title,formula,tip,figure})));
