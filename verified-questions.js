@@ -317,4 +317,6 @@ export const verifiedQuestions = [
     "sourceQuestion": "34(A)",
     "sourceUrl": "https://cbseacademic.nic.in/web_material/SQP/ClassX_2026_27/MathsStandard-SQP.pdf"
   }
+,
+  {id:"sqp27-36",marks:4,chapter:"Pair of Linear Equations in Two Variables",question:"CASE STUDY: A business sells small sanitizer bottles for ₹10 and large ones for ₹15. In June it sold 1000 bottles for ₹12,750. After both prices rose by ₹2, July sales were 2500 bottles for ₹34,250. (i) Form the June quantity equation. (ii) Form the July revenue equation. (iii) Find the June quantities of each size.",minutes:8,solution:["Let x and y be the numbers of small and large bottles sold in June: x + y = 1000.","For July quantities a and b: 12a + 17b = 34250.","June revenue equation: 10x + 15y = 12750.","Subtract 10(x+y)=10000: 5y = 2750, so y = 550.","Therefore x = 450 small bottles and y = 550 large bottles in June."],rubric:["June quantity equation (1 mark).","July revenue equation (1 mark).","Correct June revenue equation and elimination (1 mark).","June counts 450 and 550 (1 mark)."],answer:"June: 450 small, 550 large",sourceType:"CBSE Sample Paper · adapted",sourceYear:"2026–27",sourceQuestion:"36",sourceUrl:"https://cbseacademic.nic.in/web_material/SQP/ClassX_2026_27/MathsStandard-SQP.pdf"}
 ];
