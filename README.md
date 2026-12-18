@@ -8,6 +8,10 @@ Practice original chapter-wise multiple-choice questions, request a hint, reveal
 
 After GitHub Pages is enabled, visit: https://arjeet18.github.io/boardmaths-10/
 
+## Student Performance Dashboard
+
+The home page displays actual local progress: first-try accuracy, questions attempted, mean and fastest saved solving times, chapter-by-chapter completion and accuracy, and a simple next-topic suggestion based on incorrect or unattempted questions. The dashboard updates after practice answers and stopwatch saves and can be refreshed manually. Empty statistics show a dash rather than invented data. With only 15 starter questions, chapter-level conclusions are preliminary.
+
 ## Board Exam Speed Tracker
 
 The practice page has an optional per-question stopwatch for students solving in their physical notebooks. Choose a target (or none), start, stop and save, then mark whether your answer was correct. It shows the last time, fastest saved time and number of attempts for that question. Results stay in browser localStorage; changing questions stops an unfinished clock without saving it. This is a practice tool, not an official board-exam timing benchmark. The timer measures elapsed wall time while running, including time spent away from the tab.
