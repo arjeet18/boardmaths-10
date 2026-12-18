@@ -3,7 +3,7 @@ const key="boardmaths10-speed-v1";
 const $=id=>document.getElementById(id);
 const ids=new Set(questions.map(q=>q.id));
 let records={};try{const v=JSON.parse(localStorage.getItem(key)||"{}");if(v&&typeof v==="object"&&!Array.isArray(v))records=v;}catch{}
-let current=null,started=0,elapsed=0,ticking=null;
+let current=null,started=0,elapsed=0,ticking=null,completed=false;
 const fmt=ms=>{const s=Math.floor(ms/1000);return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");};
 const save=()=>{try{localStorage.setItem(key,JSON.stringify(records));}catch{}};
 function activeElapsed(){return elapsed+(started?Math.max(0,performance.now()-started):0);}
@@ -26,19 +26,19 @@ if(started){elapsed=activeElapsed();started=0;}
 if(ticking){clearInterval(ticking);ticking=null;}
 if(record&&current&&elapsed>=1000){
 const arr=Array.isArray(records[current])?records[current]:[];
-arr.push({ms:Math.round(elapsed),correct:null,at:new Date().toISOString()});
+arr.push({ms:Math.round(elapsed),correct:null,at:new Date().toISOString()});completed=true;
 records[current]=arr.slice(-30);save();
 }
 refresh();
 }
 function bind(id){
 if(!ids.has(id))return;
-if(current!==id){stop(false);current=id;elapsed=0;started=0;}
+if(current!==id){stop(false);current=id;elapsed=0;started=0;completed=false;}
 const root=$("speed-tracker");if(!root)return;
 root.hidden=false;
-$("speed-start").onclick=()=>{if(started)return;started=performance.now();ticking=setInterval(refresh,250);refresh();};
+$("speed-start").onclick=()=>{if(started)return;if(completed){elapsed=0;completed=false;}started=performance.now();ticking=setInterval(refresh,250);refresh();};
 $("speed-stop").onclick=()=>stop(true);
-$("speed-reset").onclick=()=>{stop(false);elapsed=0;refresh();};
+$("speed-reset").onclick=()=>{stop(false);elapsed=0;completed=false;refresh();};
 $("speed-correct").onclick=()=>rate(true);
 $("speed-incorrect").onclick=()=>rate(false);
 refresh();
