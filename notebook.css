@@ -33,3 +33,18 @@
 .step-help-guide{font:400 .76rem/1.4 system-ui,sans-serif;color:#6b7590;margin:4px 0 14px}
 .paper-inner .written-steps{font-weight:700}
 @media print{.written-steps li{padding-right:0!important}.written-steps li .step-help{display:none!important}}
+
+
+/* Match paper ruling to handwritten text: subtle hairlines and consistent baseline rhythm. */
+.paper{background-color:#fffdf6;background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 43px,rgba(107,159,210,.25) 43px,rgba(107,159,210,.25) 44px,transparent 44px,transparent 45px);background-size:100% 45px}
+.paper-inner{line-height:45px}
+.paper-inner h2{line-height:45px;margin:27px 0 18px}
+.paper-inner .given{line-height:45px;margin:0 0 9px;font-size:1rem}
+.paper-inner .step-help-guide{line-height:1.5;margin:0 0 16px;padding:6px 0;font-size:.72rem}
+.paper-inner .written-steps{margin:0}
+.paper-inner .written-steps li{margin:0 0 15px;min-height:45px}
+.paper-inner .step-line{min-height:45px;align-items:baseline!important}
+.paper-inner .step-writing{line-height:45px;font-size:1rem}
+.paper-inner .step-number{line-height:45px}
+.paper-inner .step-deep{line-height:1.6}
+@media(max-width:760px){.paper-inner .step-writing{font-size:.94rem;line-height:45px}.paper-inner .step-number{line-height:45px}}
