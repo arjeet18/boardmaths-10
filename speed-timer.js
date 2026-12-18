@@ -51,7 +51,7 @@ arr.at(-1).correct=correct;save();refresh();
 function showQuestion(){
 const card=$("question-card");
 const heading=card?.querySelector("h3");
-if(!heading||!card.querySelector(".options")){$("speed-tracker").hidden=true;stop(false);current=null;return;}
+if(!heading||!card.querySelector(".options")){stop(false);current=null;$("speed-history").textContent="Choose a question to begin timing.";return;}
 const q=questions.find(q=>q.question===heading.textContent);
 if(q)bind(q.id);
 }
