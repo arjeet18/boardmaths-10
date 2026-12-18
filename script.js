@@ -3,7 +3,7 @@ const $=id=>document.getElementById(id);
 const key="boardmaths10-progress-v1";
 let progress={};try{const parsed=JSON.parse(localStorage.getItem(key)||"{}");if(parsed&&typeof parsed==="object"&&!Array.isArray(parsed))progress=parsed;}catch{}
 let filtered=[],index=0,selected=null,showHint=false,showSolution=false;
-const save=()=>{try{localStorage.setItem(key,JSON.stringify(progress));}catch{}};
+const save=()=>{try{localStorage.setItem(key,JSON.stringify(progress));}catch{}document.dispatchEvent(new Event('boardmaths:progress'));};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 $("chapter").innerHTML='<option value="all">All chapters</option>'+chapters.map(c=>'<option value="'+esc(c)+'">'+esc(c)+'</option>').join("");
 function stats(){const valid=Object.entries(progress).filter(([id,v])=>questions.some(q=>q.id===id)&&v&&Number.isInteger(v.choice));$("total").textContent=questions.length;$("attempted").textContent=valid.length;$("accuracy").textContent=valid.length?Math.round(valid.filter(([id,v])=>questions.find(q=>q.id===id).answer===v.choice).length/valid.length*100)+"%":"—";}
