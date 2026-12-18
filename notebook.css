@@ -24,3 +24,12 @@
 .written-steps li .step-deep{grid-column:1/-1;grid-row:2;margin:8px 0 0 2.7rem}
 @media(max-width:760px){.written-steps li{column-gap:4px}.written-steps li .step-help{max-width:82px;padding:3px 4px;font-size:.58rem}.written-steps li .step-deep{margin-left:2.1rem}}
 @media print{.written-steps li{display:block}}
+
+/* Compact right-edge help icon: never inserts a separate line. */
+.written-steps li{display:block!important;position:relative!important;padding-right:34px!important;min-height:40px}
+.written-steps li .step-line{display:grid!important;grid-template-columns:1.8rem minmax(0,1fr)!important;gap:6px;align-items:baseline}
+.written-steps li .step-help{position:absolute!important;right:0!important;top:5px!important;display:grid!important;place-items:center!important;width:26px!important;height:26px!important;min-width:26px!important;max-width:26px!important;margin:0!important;padding:0!important;border-radius:50%!important;font:800 14px/1 system-ui,sans-serif!important;background:#e9edff!important;color:#293a8b!important}
+.written-steps li .step-deep{display:block!important;margin:10px 0 10px 0!important}
+.step-help-guide{font:400 .76rem/1.4 system-ui,sans-serif;color:#6b7590;margin:4px 0 14px}
+.paper-inner .written-steps{font-weight:700}
+@media print{.written-steps li{padding-right:0!important}.written-steps li .step-help{display:none!important}}
