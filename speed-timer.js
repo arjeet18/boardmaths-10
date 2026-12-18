@@ -5,7 +5,7 @@ const ids=new Set(questions.map(q=>q.id));
 let records={};try{const v=JSON.parse(localStorage.getItem(key)||"{}");if(v&&typeof v==="object"&&!Array.isArray(v))records=v;}catch{}
 let current=null,started=0,elapsed=0,ticking=null,completed=false;
 const fmt=ms=>{const s=Math.floor(ms/1000);return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");};
-const save=()=>{try{localStorage.setItem(key,JSON.stringify(records));}catch{}};
+const save=()=>{try{localStorage.setItem(key,JSON.stringify(records));}catch{}document.dispatchEvent(new Event('boardmaths:timing'));};
 function activeElapsed(){return elapsed+(started?Math.max(0,performance.now()-started):0);}
 function refresh(){
 const root=$("speed-tracker");if(!root||!current)return;
