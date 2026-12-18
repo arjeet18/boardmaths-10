@@ -13,7 +13,7 @@ return "STEP "+(i+1)+" — "+line+"\n\nWHY: "+why+"\n\n"+(i>0?"PREVIOUS LINE: "+
 }
 function draw(){
 const lines=$("solution-lines");
-lines.innerHTML=steps.slice(0,shown).map((step,i)=>'<li><div class="step-line"><span class="step-number">'+(i+1)+'.</span><span class="step-writing">'+esc(step[0])+'</span></div><button type="button" class="step-help" data-help="'+i+'" aria-expanded="'+(helpStep===i)+'">❓ Not getting this step?</button>'+(helpStep===i?'<div class="step-deep"><strong>Extra explanation</strong><p>'+esc(extra(i)).replace(/\n/g,"<br>")+'</p></div>':"")+'</li>').join("");
+lines.innerHTML=steps.slice(0,shown).map((step,i)=>'<li><div class="step-line"><span class="step-number">'+(i+1)+'.</span><span class="step-writing">'+esc(step[0])+'</span></div><button type="button" class="step-help" data-help="'+i+'" aria-expanded="'+(helpStep===i)+'" title="Not getting this step? Tap for more explanation" aria-label="Not getting step '+(i+1)+'? Explain in detail">?</button>'+(helpStep===i?'<div class="step-deep"><strong>Extra explanation</strong><p>'+esc(extra(i)).replace(/\n/g,"<br>")+'</p></div>':"")+'</li>').join("");
 lines.querySelectorAll("[data-help]").forEach(button=>button.onclick=()=>{const i=Number(button.dataset.help);helpStep=helpStep===i?null:i;draw();});
 $("page-counter").textContent=shown+" / "+steps.length+" steps";
 $("answer-box").hidden=shown!==steps.length;
