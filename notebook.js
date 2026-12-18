@@ -6,9 +6,26 @@ const q=questions.find(item=>item.id===id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 if(!q){$("question-title").textContent="Question not found";$("teacher-text").textContent="Return to practice and choose a question.";for(const b of ["next-step","all-steps","restart","print"])$(b).disabled=true;}else{
 $("question-title").textContent=q.question;$("chapter-name").textContent=q.chapter;$("given").textContent="Question: "+q.question;
-const lesson=lessons[q.id];const steps=lesson?.steps??q.steps.map(s=>[s,"Review this calculation."]);$("given").textContent=(lesson?.given??q.question)+" | Method: "+(lesson?.method??"Worked solution");let shown=0;
-function draw(){const lines=$("solution-lines");lines.innerHTML=steps.slice(0,shown).map(s=>"<li>"+esc(s[0])+"</li>").join("");$("page-counter").textContent=shown+" / "+steps.length+" steps";$("answer-box").hidden=shown!==steps.length;$("answer-box").textContent="Final answer: "+q.options[q.answer];$("next-step").disabled=shown===steps.length;$("teacher-text").textContent=shown===0?"Try solving it yourself, then reveal the first step.":steps[shown-1][1]+"\n\nNotebook line: "+steps[shown-1][0]+(shown===steps.length?"\n\nCommon mistake to avoid: "+(lesson?.mistake??""):"");}
-$("next-step").onclick=()=>{shown=Math.min(steps.length,shown+1);draw();};$("all-steps").onclick=()=>{shown=steps.length;draw();};$("restart").onclick=()=>{shown=0;draw();};$("print").onclick=()=>{shown=q.steps.length;draw();window.print();};draw();}
+const lesson=lessons[q.id];const steps=lesson?.steps??q.steps.map(s=>[s,"Review this calculation."]);$("given").textContent=(lesson?.given??q.question)+" | Method: "+(lesson?.method??"Worked solution");let shown=0;let helpStep=null;
+function extra(i){
+const line=steps[i][0],why=steps[i][1];
+return "STEP "+(i+1)+" — "+line+"\n\nWHY: "+why+"\n\n"+(i>0?"PREVIOUS LINE: "+steps[i-1][0]+"\n\n":"")+"CHECK YOUR WORK: Read each sign, exponent, and unit. "+(i===steps.length-1?lesson.mistake:"Next, we will write: "+steps[i+1][0]);
+}
+function draw(){
+const lines=$("solution-lines");
+lines.innerHTML=steps.slice(0,shown).map((step,i)=>'<li><div class="step-line"><span class="step-number">'+(i+1)+'.</span><span class="step-writing">'+esc(step[0])+'</span></div><button type="button" class="step-help" data-help="'+i+'" aria-expanded="'+(helpStep===i)+'">❓ Not getting this step?</button>'+(helpStep===i?'<div class="step-deep"><strong>Extra explanation</strong><p>'+esc(extra(i)).replace(/\n/g,"<br>")+'</p></div>':"")+'</li>').join("");
+lines.querySelectorAll("[data-help]").forEach(button=>button.onclick=()=>{const i=Number(button.dataset.help);helpStep=helpStep===i?null:i;draw();});
+$("page-counter").textContent=shown+" / "+steps.length+" steps";
+$("answer-box").hidden=shown!==steps.length;
+$("answer-box").textContent="Final answer: "+q.options[q.answer];
+$("next-step").disabled=shown===steps.length;
+$("teacher-text").textContent=helpStep!==null?extra(helpStep):shown===0?"Try solving it yourself, then reveal the first step.":steps[shown-1][1]+"\n\nNotebook line: "+steps[shown-1][0]+(shown===steps.length?"\n\nCommon mistake to avoid: "+(lesson?.mistake??""):"");
+}
+$("next-step").onclick=()=>{shown=Math.min(steps.length,shown+1);helpStep=null;draw();};
+$("all-steps").onclick=()=>{shown=steps.length;helpStep=null;draw();};
+$("restart").onclick=()=>{shown=0;helpStep=null;draw();};
+$("print").onclick=()=>{shown=steps.length;helpStep=null;draw();window.print();};
+draw();}
 const canvas=$("scratch"),ctx=canvas.getContext("2d");let drawing=false,last=null,erasing=false;
 function point(e){const r=canvas.getBoundingClientRect();return {x:(e.clientX-r.left)*canvas.width/r.width,y:(e.clientY-r.top)*canvas.height/r.height};}
 canvas.addEventListener("pointerdown",e=>{if(e.button!==0&&e.pointerType==="mouse")return;drawing=true;canvas.setPointerCapture(e.pointerId);last=point(e);ctx.beginPath();ctx.arc(last.x,last.y,Number($("pen-size").value)/2,0,Math.PI*2);ctx.fillStyle=erasing?"#ffffff":$("pen-color").value;ctx.fill();});
