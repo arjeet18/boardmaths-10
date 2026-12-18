@@ -1,0 +1,17 @@
+
+.site-menu-shell{position:relative;z-index:9999}
+.site-menu-toggle{position:fixed;left:14px;top:14px;z-index:10000;width:46px;height:46px;display:grid;place-items:center;background:#f8f9ff;color:#1c2850;border:1px solid #d5dcf0;border-radius:14px;box-shadow:0 3px 12px #0002;font-size:1.3rem;padding:0}
+.site-menu-overlay{position:fixed;inset:0;background:#0811269c;z-index:10001}
+.site-menu-overlay[hidden]{display:none}
+.site-menu{position:fixed;z-index:10002;top:0;left:0;bottom:0;width:min(310px,85vw);padding:22px 14px 30px;background:#fff;color:#18233d;box-shadow:12px 0 35px #0003;overflow-y:auto;transform:translateX(-110%);transition:transform .22s ease;visibility:hidden}
+.site-menu-shell.is-open .site-menu{transform:translateX(0);visibility:visible}
+.site-menu-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:0 6px 20px;border-bottom:1px solid #e5e9f3}
+.site-menu-head strong{font-size:1.08rem}
+.site-menu-close{width:38px;height:38px;display:grid;place-items:center;padding:0;background:#eef0f9;color:#1c2850}
+.site-menu-caption{font-size:.7rem;font-weight:800;letter-spacing:.12em;color:#697791;margin:22px 12px 8px}
+.site-menu a{display:block;text-decoration:none;padding:12px 13px;border-radius:11px;font-size:.95rem;font-weight:650;line-height:1.4}
+.site-menu a:hover,.site-menu a:focus-visible{background:#f0efff;color:#3c2da1}
+.site-menu-open{overflow:hidden}
+.hero nav{padding-left:75px}
+.exam-header{padding-left:max(80px,calc((100vw - 1100px)/2 + 65px))}
+@media(prefers-reduced-motion:reduce){.site-menu{transition:none}}
