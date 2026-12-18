@@ -1,2 +1,52 @@
-# boardmaths-10
-Free, open-source Class 10 Maths practice platform with chapter-wise questions, step-by-step solutions, board-style mock tests, formula sheets, and progress tracking for CBSE students.
+# BoardMaths 10
+
+**Free, mobile-friendly, open-source CBSE Class 10 Mathematics practice.**
+
+Practice original chapter-wise multiple-choice questions, request a hint, reveal worked solutions, and track first-try accuracy in your own browser.
+
+## Live site
+
+After GitHub Pages is enabled, visit: https://arjeet18.github.io/boardmaths-10/
+
+## Current features
+- 15 original starter questions across 15 Class 10 Maths chapters
+- Chapter and difficulty filters
+- Hints and step-by-step explanations
+- First-try accuracy and attempt count, saved locally
+- Responsive layout and keyboard-focus indicators
+- Automated structural tests for the question bank
+
+**Important:** This is an early practice tool, **not** an official CBSE product, complete question bank, or reproduction of board examination papers. Confirm current syllabus and assessment patterns from official CBSE/NCERT sources.
+
+## Run locally
+
+Open `index.html` using a local web server (ES modules may not load correctly from `file://`). For example:
+
+```sh
+python -m http.server 8000
+```
+
+Then open http://localhost:8000/.
+
+## Tests
+
+Node.js 18+:
+
+```sh
+npm test
+npm run check
+```
+
+These automated tests check question structure and JavaScript syntax. They do not replace manual browser testing or independent review of every mathematical answer.
+
+## Deploy to GitHub Pages
+
+Repository **Settings → Pages → Build and deployment → Deploy from a branch → main → /(root) → Save**.
+
+## Privacy
+
+Progress is stored in your browser's localStorage. There is no account, analytics, advertising, or backend. Clearing site data removes saved progress.
+
+## Contribute
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). MIT licensed.
