@@ -8,6 +8,10 @@ Practice original chapter-wise multiple-choice questions, request a hint, reveal
 
 After GitHub Pages is enabled, visit: https://arjeet18.github.io/boardmaths-10/
 
+## Board Exam Practice Mode
+
+Open `exam.html` for original 1-, 2-, 3- and 5-mark written-answer questions. Choose a category, number of questions and optional time limit. Solve on paper, finish the session, reveal detailed worked solutions and tick mark-by-mark rubric items to self-assess. The report shows earned marks, percentage, time used and question breakdown; the most recent 20 completed sessions are saved in browser localStorage. Time limits are suggested practice targets, not official CBSE exam timings. Handwriting is not automatically checked. This is a small original practice set, not a complete or official exam paper.
+
 ## Student Performance Dashboard
 
 The home page displays actual local progress: first-try accuracy, questions attempted, mean and fastest saved solving times, chapter-by-chapter completion and accuracy, and a simple next-topic suggestion based on incorrect or unattempted questions. The dashboard updates after practice answers and stopwatch saves and can be refreshed manually. Empty statistics show a dash rather than invented data. With only 15 starter questions, chapter-level conclusions are preliminary.
