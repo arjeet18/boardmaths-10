@@ -14,3 +14,13 @@
 .teacher-panel #teacher-text{white-space:pre-line}
 @media(max-width:760px){.step-line{grid-template-columns:1.7rem minmax(0,1fr);gap:6px}.step-help,.step-deep{margin-left:2.1rem}.step-writing{font-size:.94rem}}
 @media print{.step-help{display:none!important}.step-deep{break-inside:avoid}}
+
+
+/* Keep optional help in a compact right-hand column, outside the equation flow. */
+.step-line{grid-template-columns:2.2rem minmax(0,1fr);align-items:baseline}
+.written-steps li{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:8px;align-items:start}
+.written-steps li .step-line{grid-column:1;grid-row:1;min-width:0}
+.written-steps li .step-help{grid-column:2;grid-row:1;justify-self:end;align-self:center;margin:0;padding:3px 6px;max-width:112px;border-radius:6px;font-size:.63rem;line-height:1.2;font-weight:600;white-space:normal;text-align:center}
+.written-steps li .step-deep{grid-column:1/-1;grid-row:2;margin:8px 0 0 2.7rem}
+@media(max-width:760px){.written-steps li{column-gap:4px}.written-steps li .step-help{max-width:82px;padding:3px 4px;font-size:.58rem}.written-steps li .step-deep{margin-left:2.1rem}}
+@media print{.written-steps li{display:block}}
