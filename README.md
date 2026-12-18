@@ -10,7 +10,7 @@ After GitHub Pages is enabled, visit: https://arjeet18.github.io/boardmaths-10/
 
 ## Virtual Maths Notebook
 
-Choose **Open full notebook solution** under any question to open a dedicated notebook page with ruled-paper styling, progressive worked steps, a teacher explanation panel, and a finger/stylus/mouse scratchpad. Students can print the completed typed solution (or save as PDF through their browser) and export their handwritten drawing as a PNG. The scratchpad is temporary and does not automatically recognise or grade handwriting. Worked steps are curated per question; the teacher panel provides step guidance, not live AI tutoring.
+Choose **Open full notebook solution** under any question to open a dedicated notebook page with ruled-paper styling, progressive worked steps, a teacher explanation panel, and a finger/stylus/mouse scratchpad. Students can print the completed typed solution (or save as PDF through their browser) and export their handwritten drawing as a PNG. The scratchpad is temporary and does not automatically recognise or grade handwriting. Each of the 15 starter questions now has a dedicated method, expanded exam-style steps, per-step teacher guidance and a common-mistake warning. Worked steps are curated per question; the teacher panel provides step guidance, not live AI tutoring.
 
 ## Current features
 - 15 original starter questions across 13 Class 10 Maths chapters
