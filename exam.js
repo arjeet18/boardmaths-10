@@ -1,6 +1,6 @@
 import {examQuestions as originalQuestions} from "./exam-questions.js";
-import {verifiedQuestions} from "./verified-questions.js";
-const examQuestions=[...verifiedQuestions,...originalQuestions.map(q=>({...q,sourceType:"Original practice · NCERT-aligned",sourceYear:"",sourceQuestion:"",sourceUrl:""}))];
+import {verifiedQuestions} from "./verified-questions.js";import {questions2025} from "./verified-2025-questions.js";import {researchedQuestions} from "./researched-sqp-questions.js";
+const examQuestions=[...verifiedQuestions,...questions2025,...researchedQuestions,...originalQuestions.map(q=>({...q,sourceType:"Original practice · NCERT-aligned",sourceYear:"",sourceQuestion:"",sourceUrl:""}))];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmt=ms=>{const seconds=Math.max(0,Math.floor(ms/1000));return String(Math.floor(seconds/60)).padStart(2,"0")+":"+String(seconds%60).padStart(2,"0");};
