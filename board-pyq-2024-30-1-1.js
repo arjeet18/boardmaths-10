@@ -183,5 +183,116 @@ export const boardPYQ2024 = [
     "sourceUrl": "https://www.cbse.gov.in/cbsenew/question-paper.html",
     "transcriptionReference": "https://www.munotes.in/cbse/solved-papers/Class-10/Mathematics-Standard/2024-30-1-1",
     "verificationStatus": "Secondary transcription; official set PDF comparison pending"
+  },
+  {
+    "id": "pyq-2024-30-1-1-9",
+    "chapter": "Statistics",
+    "marks": 1,
+    "question": "Evaluate Σfᵢ(xᵢ−x̄), where x̄ is the frequency-weighted mean.",
+    "answer": "0",
+    "solution": [
+      "Mean x̄=Σfᵢxᵢ/Σfᵢ.",
+      "Therefore x̄Σfᵢ=Σfᵢxᵢ.",
+      "So Σfᵢ(xᵢ−x̄)=0."
+    ],
+    "tip": "Remember: the minus sign in −b/a changes the sign of b.",
+    "sourceType": "CBSE Board PYQ",
+    "sourceYear": "2024",
+    "sourceQuestion": "9",
+    "setCode": "30/1/1",
+    "examType": "Main board examination",
+    "subject": "Mathematics Standard (041)",
+    "sourceUrl": "https://www.munotes.in/cbse/question-papers/Class-10/Mathematics-Standard/2024-30-1-1/",
+    "transcriptionReference": "https://www.munotes.in/cbse/solved-papers/Class-10/Mathematics-Standard/2024-30-1-1",
+    "verificationStatus": "Secondary transcription; official set PDF comparison pending"
+  },
+  {
+    "id": "pyq-2024-30-1-1-10",
+    "chapter": "Polynomials",
+    "marks": 1,
+    "question": "The zeroes of x²+px+q are twice those of 4x²−5x−6. Find p.",
+    "answer": "−5/2",
+    "solution": [
+      "Original zeroes sum to −b/a=5/4.",
+      "Twice the zeroes means their sum is 5/2.",
+      "For x²+px+q, sum=−p.",
+      "Hence p=−5/2."
+    ],
+    "tip": "Remember: the minus sign in −b/a changes the sign of b.",
+    "sourceType": "CBSE Board PYQ",
+    "sourceYear": "2024",
+    "sourceQuestion": "10",
+    "setCode": "30/1/1",
+    "examType": "Main board examination",
+    "subject": "Mathematics Standard (041)",
+    "sourceUrl": "https://www.munotes.in/cbse/question-papers/Class-10/Mathematics-Standard/2024-30-1-1/",
+    "transcriptionReference": "https://www.munotes.in/cbse/solved-papers/Class-10/Mathematics-Standard/2024-30-1-1",
+    "verificationStatus": "Secondary transcription; official set PDF comparison pending"
+  },
+  {
+    "id": "pyq-2024-30-1-1-11",
+    "chapter": "Coordinate Geometry",
+    "marks": 1,
+    "question": "The distance between (3,−5) and (x,−5) is 15 units. Find x.",
+    "answer": "−12 or 18",
+    "solution": [
+      "Distance=|x−3|.",
+      "So x−3=15 or x−3=−15.",
+      "Hence x=18 or −12."
+    ],
+    "tip": "Remember: the minus sign in −b/a changes the sign of b.",
+    "sourceType": "CBSE Board PYQ",
+    "sourceYear": "2024",
+    "sourceQuestion": "11",
+    "setCode": "30/1/1",
+    "examType": "Main board examination",
+    "subject": "Mathematics Standard (041)",
+    "sourceUrl": "https://www.munotes.in/cbse/question-papers/Class-10/Mathematics-Standard/2024-30-1-1/",
+    "transcriptionReference": "https://www.munotes.in/cbse/solved-papers/Class-10/Mathematics-Standard/2024-30-1-1",
+    "verificationStatus": "Secondary transcription; official set PDF comparison pending"
+  },
+  {
+    "id": "pyq-2024-30-1-1-13",
+    "chapter": "Surface Areas and Volumes",
+    "marks": 1,
+    "question": "A sphere is cut into two hemispheres. Find the ratio of original sphere surface area to combined total surface area of both hemispheres.",
+    "answer": "2:3",
+    "solution": [
+      "Sphere area=4πr².",
+      "Each hemisphere has area 2πr²+πr²=3πr².",
+      "Ratio=4πr²:6πr²=2:3."
+    ],
+    "tip": "Remember: the minus sign in −b/a changes the sign of b.",
+    "sourceType": "CBSE Board PYQ",
+    "sourceYear": "2024",
+    "sourceQuestion": "13",
+    "setCode": "30/1/1",
+    "examType": "Main board examination",
+    "subject": "Mathematics Standard (041)",
+    "sourceUrl": "https://www.munotes.in/cbse/question-papers/Class-10/Mathematics-Standard/2024-30-1-1/",
+    "transcriptionReference": "https://www.munotes.in/cbse/solved-papers/Class-10/Mathematics-Standard/2024-30-1-1",
+    "verificationStatus": "Secondary transcription; official set PDF comparison pending"
+  },
+  {
+    "id": "pyq-2024-30-1-1-16",
+    "chapter": "Probability",
+    "marks": 1,
+    "question": "Two dice are rolled. Find the probability that their sum is 2, 3 or 5.",
+    "answer": "7/36",
+    "solution": [
+      "Total equally likely outcomes=36.",
+      "Sum 2 occurs once; 3 occurs twice; 5 occurs four times.",
+      "Probability=(1+2+4)/36=7/36."
+    ],
+    "tip": "Remember: the minus sign in −b/a changes the sign of b.",
+    "sourceType": "CBSE Board PYQ",
+    "sourceYear": "2024",
+    "sourceQuestion": "16",
+    "setCode": "30/1/1",
+    "examType": "Main board examination",
+    "subject": "Mathematics Standard (041)",
+    "sourceUrl": "https://www.munotes.in/cbse/question-papers/Class-10/Mathematics-Standard/2024-30-1-1/",
+    "transcriptionReference": "https://www.munotes.in/cbse/solved-papers/Class-10/Mathematics-Standard/2024-30-1-1",
+    "verificationStatus": "Secondary transcription; official set PDF comparison pending"
   }
 ];
