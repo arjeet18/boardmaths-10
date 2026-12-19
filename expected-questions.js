@@ -61,6 +61,14 @@ for(const [i,q] of filtered.entries()){
   actions.append(explain,chat);help.append(input,actions,explanation,status);doubt.append(ask,help);row.append(line,doubt);paper.append(row);
  });
  const note=document.createElement("p");note.className="paper-foot";note.textContent="Handwriting-style digital notes — not a scanned handwritten solution. Explain here gives a quick rule-based explanation. Ask ChatGPT opens a new tab and prepares a copyable question; this page does not send messages automatically.";
- paper.append(note);details.append(summary,paper);art.append(badge,title,source,details);cards.append(art);
+ paper.append(note);
+ // Keep the notebook solution and add the original website-style numbered solution underneath.
+ const standard=document.createElement("section");standard.className="standard-solution";
+ const standardTitle=document.createElement("h3");standardTitle.textContent="📘 Website solution · Step by step";
+ const standardIntro=document.createElement("p");standardIntro.className="standard-intro";standardIntro.textContent="The same worked answer in the original clean, numbered format for easy revision.";
+ const standardList=document.createElement("ol");standardList.className="standard-steps";
+ q.steps.forEach(step=>{const li=document.createElement("li");li.textContent=step;standardList.append(li)});
+ standard.append(standardTitle,standardIntro,standardList);
+ details.append(summary,paper,standard);art.append(badge,title,source,details);cards.append(art);
 }}
 search.addEventListener("input",render);chapter.addEventListener("change",render);render();
