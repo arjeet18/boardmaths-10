@@ -21,20 +21,46 @@ for(const [i,q] of filtered.entries()){
   const text=document.createElement("p");text.className="handwriting";text.textContent=step;
   line.append(num,text);
   const doubt=document.createElement("details");doubt.className="step-doubt";
-  const ask=document.createElement("summary");ask.textContent="❔ Doubt on this step";
+  const ask=document.createElement("summary");ask.textContent="❔ Doubt?";
   const help=document.createElement("div");help.className="doubt-panel";
-  const prompt=document.createElement("p");prompt.textContent="Ask about step "+(j+1)+" of this question. The question and exact step will be included.";
-  const input=document.createElement("textarea");input.rows=2;input.placeholder="What is confusing here? (optional)";input.setAttribute("aria-label","Your doubt about step "+(j+1));
-  const button=document.createElement("button");button.type="button";button.textContent="Copy doubt for ChatGPT";
+  const input=document.createElement("textarea");input.rows=2;input.placeholder="What confuses you? (optional)";input.setAttribute("aria-label","Doubt about step "+(j+1));
+  const actions=document.createElement("div");actions.className="doubt-actions";
+  const explain=document.createElement("button");explain.type="button";explain.textContent="💡 Explain here";
+  const chat=document.createElement("button");chat.type="button";chat.textContent="↗ Ask ChatGPT";
+  const explanation=document.createElement("div");explanation.className="inline-explanation";explanation.hidden=true;
   const status=document.createElement("span");status.className="copy-status";status.setAttribute("role","status");
-  button.addEventListener("click",async()=>{
-   const message="I'm studying CBSE Class 10 Maths. Explain this step slowly with the reason, formula and intermediate calculations.\\nChapter: "+q.chapter+"\\nQuestion: "+q.q+"\\nStep "+(j+1)+": "+step+"\\nMy doubt: "+(input.value.trim()||"Please explain why this step is valid.");
-   try{await navigator.clipboard.writeText(message);status.textContent="Copied! Paste it into ChatGPT to ask."; }catch{input.value=message;input.focus();input.select();status.textContent="Select and copy the text above to ask in ChatGPT.";}
+  explain.addEventListener("click",()=>{
+   explanation.hidden=!explanation.hidden;
+   if(explanation.hidden)return;
+   explanation.replaceChildren();
+   const h=document.createElement("strong");h.textContent="Why this step works";
+   const p=document.createElement("p");p.textContent="Step "+(j+1)+" of "+q.steps.length+": "+step;
+   const reason=document.createElement("p");
+   const t=step.toLowerCase();
+   let why="Read the given values, identify the operation used in this line, and check how it follows from the preceding step.";
+   if(/similar|aa similarity|sss similarity|corresponding sides/.test(t))why="Similarity means matching angles are equal and corresponding sides have equal ratios. Match the vertex order carefully before writing proportions.";
+   else if(/pythagor|hypotenuse|√\(/.test(t))why="In a right triangle, (hypotenuse)²=(first leg)²+(second leg)². Rearrange this equation to calculate a missing side.";
+   else if(/sin²|cos²|sec²|cosec²/.test(t))why="Use sin²θ+cos²θ=1, sec²θ−tan²θ=1, or cosec²θ−cot²θ=1 as appropriate; these identities let you replace one squared ratio with another.";
+   else if(/factor|zeroes|roots/.test(t))why="Factorisation rewrites a polynomial as a product. A product is zero when at least one of its factors is zero.";
+   else if(/substitut|eliminat|equation/.test(t))why="Substitution replaces a variable with an equivalent expression; elimination combines equations to remove one variable. Check the previous line for the value being replaced.";
+   else if(/area|sector|volume|circumference/.test(t))why="Choose the formula for the shape, substitute the given measurements, and keep units consistent. A sector uses its angle divided by 360°.";
+   else if(/mean|median|frequency/.test(t))why="For mean, divide the sum (or weighted sum) by the count. For grouped median, find the class containing the N/2th observation using cumulative frequencies.";
+   else if(/tan|sin|cos|cot|sec|cosec/.test(t))why="In a right triangle, sin=opposite/hypotenuse, cos=adjacent/hypotenuse and tan=opposite/adjacent. Reciprocal ratios invert these fractions.";
+   else if(/multiply|divide|add|subtract|simplif|rearrang|cross/.test(t))why="The equality is preserved when the same valid operation is applied to both sides. Check signs, brackets and nonzero denominators.";
+   reason.textContent=why;
+   const before=document.createElement("p");before.textContent=j?"Previous step: "+q.steps[j-1]:"Start from the information given in the question.";
+   const after=document.createElement("p");after.textContent=j+1<q.steps.length?"Next step: "+q.steps[j+1]:"This is the final step of the solution.";
+   const caution=document.createElement("small");caution.textContent="This is an on-page rule-based explanation, not a live AI answer. Use Ask ChatGPT for a personalised explanation.";
+   explanation.append(h,p,reason,before,after,caution);
   });
-  const chat=document.createElement("a");chat.href="https://chatgpt.com/";chat.target="_blank";chat.rel="noopener noreferrer";chat.textContent="Open ChatGPT ↗";
-  help.append(prompt,input,button,chat,status);doubt.append(ask,help);row.append(line,doubt);paper.append(row);
+  chat.addEventListener("click",async()=>{
+   const message="Explain this CBSE Class 10 Maths step with all intermediate calculations and answer my doubt.\nChapter: "+q.chapter+"\nQuestion: "+q.q+"\nPrevious step: "+(j?q.steps[j-1]:"Start of solution")+"\nStep "+(j+1)+": "+step+"\nNext step: "+(q.steps[j+1]||"End of solution")+"\nMy doubt: "+(input.value.trim()||"Why is this step correct?");
+   try{await navigator.clipboard.writeText(message);status.textContent="Doubt copied — paste into ChatGPT.";}catch{input.value=message;input.focus();input.select();status.textContent="Copy the selected text and paste into ChatGPT.";}
+   window.open("https://chatgpt.com/","_blank","noopener,noreferrer");
+  });
+  actions.append(explain,chat);help.append(input,actions,explanation,status);doubt.append(ask,help);row.append(line,doubt);paper.append(row);
  });
- const note=document.createElement("p");note.className="paper-foot";note.textContent="Handwriting-style digital notes — not a scanned handwritten solution. Doubts are copied for ChatGPT; this page does not send messages automatically.";
+ const note=document.createElement("p");note.className="paper-foot";note.textContent="Handwriting-style digital notes — not a scanned handwritten solution. Explain here gives a quick rule-based explanation. Ask ChatGPT opens a new tab and prepares a copyable question; this page does not send messages automatically.";
  paper.append(note);details.append(summary,paper);art.append(badge,title,source,details);cards.append(art);
 }}
 search.addEventListener("input",render);chapter.addEventListener("change",render);render();
