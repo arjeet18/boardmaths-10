@@ -97,7 +97,7 @@ export const guidedGeometryPYQs=[
     "topic": "Triangles · 5-mark proof",
     "marks": 5,
     "question": "In parallelogram ABCD, E lies on BC. Diagonal BD intersects AE at F. Prove DF×EF=FB×FA.",
-    "diagram": "<svg viewBox=\"0 0 360 250\" role=\"img\" aria-label=\"Parallelogram ABCD, E on BC, AE meets BD at F\"><path d=\"M85 40L295 40L255 210L45 210Z\" fill=\"#eef2ff\" stroke=\"#4356c4\" stroke-width=\"3\"/><path d=\"M85 40L215 210 M295 40L45 210\" stroke=\"#ef7d45\" stroke-width=\"3\"/><circle cx=\"151.4\" cy=\"126.8\" r=\"4\" fill=\"#273ca9\"/><g fill=\"#1e2f5b\" font-size=\"16\" font-weight=\"700\"><text x=\"72\" y=\"31\">A</text><text x=\"299\" y=\"33\">B</text><text x=\"258\" y=\"230\">C</text><text x=\"28\" y=\"230\">D</text><text x=\"211\" y=\"232\">E</text><text x=\"157\" y=\"120\">F</text></g></svg>",
+    "diagram": "<svg viewBox=\"0 0 360 250\" role=\"img\" aria-label=\"Parallelogram ABCD with E on BC, line AE and diagonal BD intersect at F\"><path d=\"M45 40L250 40L310 210L105 210Z\" fill=\"#eef2ff\" stroke=\"#4356c4\" stroke-width=\"3\"/><path d=\"M45 40L280 125 M250 40L105 210\" stroke=\"#ef7d45\" stroke-width=\"3\"/><circle cx=\"201.7\" cy=\"96.7\" r=\"4\" fill=\"#273ca9\"/><g fill=\"#1e2f5b\" font-size=\"16\" font-weight=\"700\"><text x=\"29\" y=\"33\">A</text><text x=\"253\" y=\"33\">B</text><text x=\"313\" y=\"228\">C</text><text x=\"91\" y=\"231\">D</text><text x=\"287\" y=\"127\">E</text><text x=\"188\" y=\"91\">F</text></g></svg>",
     "clue": "AD∥BE, and the lines AE and BD intersect at F. That creates two similar triangles.",
     "steps": [
       [
