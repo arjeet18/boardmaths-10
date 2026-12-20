@@ -1,4 +1,5 @@
-import {questions,chapters} from "./questions.js";
+import {questions,chapters} from "./practice-bank.js";
+
 const $=id=>document.getElementById(id);
 const read=key=>{try{const v=JSON.parse(localStorage.getItem(key)||"{}");return v&&typeof v==="object"&&!Array.isArray(v)?v:{};}catch{return {};}};
 const fmt=ms=>{const s=Math.round(ms/1000);return s>=60?Math.floor(s/60)+"m "+(s%60)+"s":s+"s";};

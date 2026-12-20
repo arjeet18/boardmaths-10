@@ -1,4 +1,5 @@
-import {questions} from "./questions.js";
+import {questions} from "./practice-bank.js";
+
 const key="boardmaths10-speed-v1";
 const $=id=>document.getElementById(id);
 const ids=new Set(questions.map(q=>q.id));
