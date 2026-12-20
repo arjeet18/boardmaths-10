@@ -77,6 +77,7 @@ $('searchPanel').addEventListener('keydown',e=>{if(e.key==='Escape'){closeSearch
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('.reader-search'))closeSearch()});
 async function boot(){
  if(!cfg){showError('Choose a resource from the PDF library.');return}
+ if(cfg.series){document.querySelector('.back-link').href='revision-notes.html#challenge75';$('pdfSearch').placeholder='Search chapter or day…'}
  if(cfg.subject==='English')document.querySelector('.back-link').href='revision-notes.html#english';
  $('docTitle').textContent=cfg.title;document.title=cfg.title+' | BoardMaths 10';
  if(!await isHosted()){externalFallback();return}sourceUrl=cfg.path;download.href=cfg.path;download.setAttribute('download',cfg.path.split('/').pop());download.hidden=false;
@@ -85,7 +86,7 @@ async function boot(){
   const pdfjs=await import('./vendor/pdfjs/pdf.min.mjs');pdfjs.GlobalWorkerOptions.workerSrc=new URL('./vendor/pdfjs/pdf.worker.min.mjs',import.meta.url).href;
   const loading=pdfjs.getDocument({url:sourceUrl,rangeChunkSize:131072,disableAutoFetch:true,disableStream:true,isEvalSupported:false});
   loading.onProgress=({loaded,total})=>{if(!pdf)setStatus(total?'Loading hosted PDF… '+Math.min(100,Math.round(loaded/total*100))+'%':'Loading hosted PDF…')};
-  pdf=await loading.promise;pageNumber=Math.min(pdf.numPages,initialPage());await buildSlots();toolbar.hidden=false;syncChrome();setStatus('Scroll to read · Search any chapter or topic');layout(true);
+  pdf=await loading.promise;pageNumber=Math.min(pdf.numPages,initialPage());await buildSlots();toolbar.hidden=false;syncChrome();setStatus(cfg.series?'Search by chapter or day · Day links open the chapter start':'Scroll to read · Search any chapter or topic');layout(true);
  }catch(e){console.warn(e);pageNumber=initialPage();nativeFallback('Using your browser’s built-in PDF viewer.')}
 }
 for(const id of ['prev','next','zoomOut','zoomIn','fit','fullscreen','chapters'])$(id).addEventListener('mousedown',e=>e.preventDefault());
