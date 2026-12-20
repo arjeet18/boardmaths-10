@@ -27,21 +27,9 @@ jobs:
           mkdir -p pdfs
           cat pdf-source/75-days/part-*.bin > pdfs/75-days-challenge.pdf
           echo "9c26f067844a4226844db1381f114d2964604f759931691cf367c998efe51fcb  pdfs/75-days-challenge.pdf" | sha256sum --check -
+          cat pdf-source/formulas/part-*.bin > pdfs/all-maths-formulas.pdf
+          echo "7c50daf21be6a0f1fd9df30d42de06a69a2f36d2134812eb328e6b1dd48dba45  pdfs/all-maths-formulas.pdf" | sha256sum --check -
           rm -rf pdf-source
-          # The formula booklet was previously linked on Drive. Migrate it only
-          # when the shared link provides actual PDF bytes, never an HTML login page.
-          if [ ! -s pdfs/all-maths-formulas.pdf ]; then
-            tmp=$(mktemp)
-            if curl --fail --location --silent --show-error --connect-timeout 15 --max-time 90 \
-                "https://drive.usercontent.google.com/download?id=1xhCehcLuGtXKheK6BLSvfgwXUmBZ8jc6&export=download&confirm=t" -o "$tmp" && \
-                [ "$(head -c 5 "$tmp")" = "%PDF-" ]; then
-              mv "$tmp" pdfs/all-maths-formulas.pdf
-              echo "Formula booklet migrated to the website."
-            else
-              rm -f "$tmp"
-              echo "::warning::Formula booklet could not be downloaded. The reader retains the in-site original-link preview."
-            fi
-          fi
           python3 - <<'PY'
           import json
           from pathlib import Path
@@ -54,7 +42,7 @@ jobs:
                   with p.open("rb") as f:
                       available = f.read(5) == b"%PDF-"
               manifest[key] = {"available": available, "bytes": p.stat().st_size if available else 0}
-              if key != "formulas" and not available:
+              if not available:
                   raise SystemExit(f"Required PDF missing: {p}")
           Path("pdfs/manifest.json").write_text(json.dumps(manifest))
           print(json.dumps(manifest))

@@ -15,8 +15,7 @@ window.boardMathsPdfCatalog=[
     "pages": 22,
     "size": "2.8 MB",
     "category": "Revision",
-    "description": "Chapter summaries and 50 important practice questions.",
-    "drive": "1GEd41eallvmgCDXq6qULQe7rdypJ6SrO"
+    "description": "Chapter summaries and 50 important practice questions."
   },
   {
     "id": "concept",
@@ -25,15 +24,15 @@ window.boardMathsPdfCatalog=[
     "pages": 25,
     "size": "1.2 MB",
     "category": "Concepts",
-    "description": "Chapter-wise concepts, formulas, worked examples and geometry theorems.",
-    "drive": "1g6TbFdjZiovmXUGbPyhQrlRS-0zvBcmv"
+    "description": "Chapter-wise concepts, formulas, worked examples and geometry theorems."
   },
   {
     "id": "formulas",
     "title": "All Math’s Formulas",
     "path": "pdfs/all-maths-formulas.pdf",
     "category": "Formulas",
-    "description": "A formula reference for quick revision. The original contents have not been independently checked.",
-    "drive": "1xhCehcLuGtXKheK6BLSvfgwXUmBZ8jc6"
+    "description": "Oswaal Formulae Booster for Class 10 Maths; use as a quick formula reference. Contents have not been independently checked.",
+    "pages": 8,
+    "size": "12 MB"
   }
 ];
