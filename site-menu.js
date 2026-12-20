@@ -29,7 +29,7 @@ const dialog=root.querySelector('dialog'),toggle=root.querySelector('button'),in
 const links=[...dialog.querySelectorAll('a')]
 function current(){
 const key=url=>url.pathname.replace(/\/$/,'/index.html')+(url.pathname.endsWith('exam.html')?url.searchParams.get('marks')||url.hash:url.pathname.endsWith('index.html')||url.pathname.endsWith('/')?url.hash:'')
-links.forEach(a=>key(new URL(a.href))===key(location)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))
+links.forEach(a=>key(new URL(a.href))===key(new URL(location.href))?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))
 }
 function filter(){
 const words=input.value.toLowerCase().replace(/(\d)\s*[- ]?m(?:arks?)?\b/g,'$1 marks').trim().split(/\s+/)

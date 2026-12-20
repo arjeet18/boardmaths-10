@@ -3,7 +3,7 @@ export const geometryProofLibrary = [
     "id": "geometry-proof-01",
     "chapter": "Triangles",
     "topic": "BPT direct application",
-    "question": "In △ABC, DE∥BC, AD=5, DB=3 and AE=10. Find EC.",
+    "question": "In △ABC, D lies on AB, E on AC and DE ∥ BC. Given AD = 5 cm, DB = 3 cm and AE = 10 cm, find EC.",
     "steps": [
       "Given: DE∥BC.",
       "BPT: AD/DB=AE/EC.",
@@ -68,33 +68,31 @@ export const geometryProofLibrary = [
   {
     "id": "geometry-proof-05",
     "chapter": "Triangles",
-    "topic": "Area ratio of similar triangles",
-    "question": "Two similar triangles have corresponding sides 5 cm and 8 cm. Find their area ratio.",
+    "topic": "Perimeters of similar triangles",
+    "question": "Two similar triangles have corresponding sides 5 cm and 8 cm. If the larger perimeter is 56 cm, find the smaller perimeter.",
     "steps": [
-      "Area ratio of similar triangles equals the square of the corresponding side ratio.",
-      "Side ratio=5:8.",
-      "Area ratio=5²:8².",
-      "Therefore area ratio=25:64."
+      "Each smaller side is 5/8 of its corresponding larger side.",
+      "Adding all three side lengths preserves this factor.",
+      "The smaller perimeter is 56 × 5/8 = 35 cm."
     ],
-    "answer": "25:64",
-    "tip": "Square the ratio; don't use 5:8 as the area ratio.",
+    "answer": "35 cm",
+    "tip": "Keep the corresponding sides in the same order.",
     "marks": 3,
     "sourceType": "Original guided practice — not a PYQ"
   },
   {
     "id": "geometry-proof-06",
     "chapter": "Triangles",
-    "topic": "Pythagoras converse",
-    "question": "A triangle has side lengths 9, 12 and 15 cm. Prove it is right-angled.",
+    "topic": "SSS similarity",
+    "question": "△ABC has sides AB = 9, BC = 12 and CA = 15 cm. △PQR has PQ = 6, QR = 8 and RP = 10 cm. Prove similarity and identify the angle equal to ∠ABC.",
     "steps": [
-      "The longest side is 15 cm.",
-      "Check 9²+12²=81+144=225.",
-      "Also 15²=225.",
-      "Thus 9²+12²=15².",
-      "By the converse of Pythagoras, the angle opposite side 15 cm is 90°."
+      "AB/PQ = 9/6 = 3/2.",
+      "BC/QR = 12/8 = 3/2 and CA/RP = 15/10 = 3/2.",
+      "All three corresponding side ratios agree. Hence △ABC ∼ △PQR by SSS.",
+      "Corresponding angles give ∠ABC = ∠PQR."
     ],
-    "answer": "Right-angled triangle",
-    "tip": "Check the longest side as the potential hypotenuse.",
+    "answer": "△ABC ∼ △PQR and ∠ABC = ∠PQR",
+    "tip": "Match the three sides before naming corresponding vertices.",
     "marks": 3,
     "sourceType": "Original guided practice — not a PYQ"
   },
@@ -104,7 +102,9 @@ export const geometryProofLibrary = [
     "topic": "Altitude to hypotenuse",
     "question": "In right △ABC, ∠A=90°, AD⊥BC, BD=4 cm and DC=9 cm. Find AD.",
     "steps": [
-      "In a right triangle, altitude to the hypotenuse satisfies AD²=BD×DC.",
+      "∠BDA = ∠ADC = 90°.",
+      "∠BAD and ∠ACD both complement ∠DAC. Hence △BDA ∼ △ADC by AA.",
+      "BD/AD = AD/DC, giving AD² = BD × DC.",
       "Substitute AD²=4×9=36.",
       "Take the positive square root.",
       "AD=6 cm."
@@ -151,8 +151,8 @@ export const geometryProofLibrary = [
   {
     "id": "geometry-proof-10",
     "chapter": "Triangles",
-    "topic": "5-mark converse Pythagoras",
-    "question": "In △ABC, AD⊥BC, and AD²=BD×DC. Prove ∠BAC=90°.",
+    "topic": "5-mark SAS similarity proof",
+    "question": "In △ABC, D lies between B and C, AD⊥BC, and AD²=BD×DC. Prove ∠BAC=90°.",
     "steps": [
       "From AD²=BD×DC, obtain BD/AD=AD/DC.",
       "In △BDA and △ADC, included angles ∠BDA and ∠ADC are both 90°.",
@@ -323,7 +323,7 @@ export const geometryProofLibrary = [
     "id": "geometry-proof-20",
     "chapter": "Circles",
     "topic": "Proof with angle bisector",
-    "question": "Two tangents PA and PB touch a circle at A and B. Prove OP bisects ∠APB.",
+    "question": "Two tangents PA and PB touch a circle with centre O at A and B. Prove OP bisects ∠APB.",
     "steps": [
       "Join OA and OB.",
       "OA⊥PA and OB⊥PB.",

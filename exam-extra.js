@@ -159,9 +159,9 @@ export default [
   "id": "plus-1-12",
   "marks": 1,
   "chapter": "Coordinate Geometry",
-  "question": "Reflect (−4,7) in the x-axis. A. (4,7) B. (−4,−7) C. (7,−4) D. (4,−7)",
+  "question": "The midpoint of A(−4,7) and B is (−4,0). Find B. A. (4,7) B. (−4,−7) C. (7,−4) D. (4,−7)",
   "solution": [
-   "Only y changes sign, giving B."
+   "The midpoint formula gives (−4+x)/2 = −4 and (7+y)/2 = 0. Thus B = (−4,−7), option B."
   ],
   "kind": "original",
   "fresh": true,

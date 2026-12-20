@@ -1,5 +1,5 @@
 export const questions = [
-{id:"real-1",chapter:"Real Numbers",difficulty:"Easy",question:"Find the HCF of 96 and 404.",options:["4","8","12","16"],answer:0,hint:"Use Euclid's division algorithm.",steps:["404 = 96 × 4 + 20","96 = 20 × 4 + 16","20 = 16 × 1 + 4","16 = 4 × 4 + 0","The HCF is 4."]},
+{id:"real-1",chapter:"Real Numbers",difficulty:"Easy",question:"Find the HCF of 96 and 404.",options:["4","8","12","16"],answer:0,hint:"Compare prime factors and keep the smaller powers.",steps:["96 = 2⁵ × 3 and 404 = 2² × 101.","Only 2 is common. Its smaller exponent is 2.","The HCF is 2² = 4."]},
 {id:"real-2",chapter:"Real Numbers",difficulty:"Medium",question:"What is the LCM of 12 and 18?",options:["24","30","36","72"],answer:2,hint:"Use prime factorisation.",steps:["12 = 2² × 3 and 18 = 2 × 3².","Take the highest power of each prime: 2² × 3² = 36."]},
 {id:"poly-1",chapter:"Polynomials",difficulty:"Easy",question:"What is the sum of the zeroes of x² − 5x + 6?",options:["−5","5","6","−6"],answer:1,hint:"For ax² + bx + c, sum = −b/a.",steps:["Here a = 1 and b = −5.","Sum of zeroes = −(−5)/1 = 5."]},
 {id:"poly-2",chapter:"Polynomials",difficulty:"Medium",question:"What is the product of the zeroes of 2x² − 7x + 3?",options:["7/2","3/2","−7/2","2/3"],answer:1,hint:"For ax² + bx + c, product = c/a.",steps:["Here a = 2 and c = 3.","Product = 3/2."]},
