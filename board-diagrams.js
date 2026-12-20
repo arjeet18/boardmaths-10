@@ -32,7 +32,7 @@ function format(q){
  }
  return {k,d};
 }
-const allowed=new Set(["segment","sector","wipers","grazing","triangleSectors","iceCream","tent","coneHemisphere","cups","capsule","brooch","radioTower","medians","dome","rollingPin","sphereHalves","cubeCone","bpt","doubleCone","tangentXAY","diameterChord","concentric53","concentric43","tangentPQ","tangentTA","parallelPQ","parallelDE","twoTangents","twoTangentsP","chordTangents","parallelTangents","inscribedSquare","clockArc","semicircle","trapezium","squareGrid","towerCars","cliffOpposite","buildingTower","triangleD"]);
+const allowed=new Set(["segment","sector","wipers","grazing","triangleSectors","iceCream","tent","coneHemisphere","cups","capsule","brooch","radioTower","medians","dome","rollingPin","sphereHalves","cubeCone","bpt","doubleCone","tangentXAY","diameterChord","concentric53","concentric43","tangentPQ","tangentTA","parallelPQ","parallelDE","twoTangents","twoTangentsP","chordTangents","parallelTangents","inscribedSquare","clockArc","semicircle","trapezium","squareGrid","towerCars","cliffOpposite","buildingTower","triangleD","tangents60","chordEqualAngles","circumscribedQuad","annulusMajor","equalTangentsProof","riverDepression","notchedRectangle","rectEquations","parallelogram2018","squareQuadrants","cylinderCavities","lighthouseShips","parallelThirdTangent","equilateralProof"]);
 window.boardMathsHasDiagram=q=>allowed.has(format(q).k);
 window.boardMathsDiagram=function(q){
  const {k,d}=format(q);if(!allowed.has(k))return null;
@@ -96,6 +96,55 @@ window.boardMathsDiagram=function(q){
  case "towerCars":case "cliffOpposite":{const H=150,x=k==="towerCars"?110:335,y=235,near=k==="towerCars"?x+H/Math.sqrt(3):x+H/Math.sqrt(3),far=k==="towerCars"?x+H*Math.sqrt(3):x-H*Math.sqrt(3);line(38,y,514,y,blue);line(x,y,x,y-H);line(x,y-H,near,y,teal);line(x,y-H,far,y,teal);right(x,y,k==="towerCars"?1:-1,-1);label("75 m",x-37,y-H/2);label("60°",near-19,y-18,orange);label("30°",far+(k==="towerCars"?-28:28),y-15,orange);label(k==="towerCars"?"Near car":"Observer 2",near,y+17);label(k==="towerCars"?"Far car":"Observer 1",far,y+17);break}
  case "buildingTower":{const x=130,X=130+48*Math.sqrt(3),y=235,h=48;path([[x-55,y],[x-55,y-h],[x,y-h],[x,y]],light,blue,true);line(60,y,500,y);line(X,y,X,y-h-144);line(x,y-h,X,y-h,grey,true);line(x,y-h,X,y,teal);line(x,y-h,X,y-h-144,teal);label("7 m",88,206);label("60°",151,161,orange);label("30°",166,206,orange);label("Building",100,256);label("Tower",247,253);break}
  case "triangleD":{const A=[255,239-Math.sqrt(379*167-214*214)],B=[90,239],C=[469,239],D=[302,239];path([A,B,C],light,blue,true);line(...A,...D,teal);label("A",255,92);label("B",75,254);label("C",482,254);label("D",302,254);label("∠ADC = ∠BAC",395,65,teal);break}
+
+ case "tangents60":case "equalTangentsProof":case "chordEqualAngles":{
+  const O=[216,145],R=76,D=k==="tangents60"?152:190,P=[O[0]+D,145],X=O[0]+R*R/D,dy=Math.sqrt(R*R-(X-O[0])**2),A=[X,145-dy],B=[X,145+dy];
+  circle(...O,R,blue,light);path([A,P,B],null,blue);line(...O,...A,teal);line(...O,...B,teal);
+  if(k==="chordEqualAngles")line(...A,...B,teal);else line(...O,...P,grey,true);
+  center(...O);label("A",A[0]+5,A[1]-15);label("B",B[0]+5,B[1]+15);label("P",P[0]+15,P[1]);
+  if(k==="tangents60"){label("a",O[0]+10,106);arc(P[0],P[1],33,150,210,orange);label("60°",P[0]-51,P[1]-12,orange)}
+  if(k==="chordEqualAngles"){label("θ",A[0]+17,A[1]+18,orange);label("θ",B[0]+17,B[1]-18,orange)}
+  break}
+ case "circumscribedQuad":{
+  const O=[280,145],r=70,A=[140,75],B=[401.24,75],C=[320.41,215],D=[245,215],P=[280,75],Q=[340.62,180],R=[280,215],S=[224,187];
+  path([A,B,C,D],light,blue,true);circle(...O,r,teal,pale);center(...O);for(const [v,s,dx,dy] of [[A,"A",-11,-12],[B,"B",12,-12],[C,"C",12,13],[D,"D",-12,13],[P,"P",0,-15],[Q,"Q",17,5],[R,"R",0,17],[S,"S",-18,8]]){dot(...v);label(s,v[0]+dx,v[1]+dy)}break}
+ case "parallelThirdTangent":{
+  const O=[245,145],r=74,n=25*Math.PI/180,C=[O[0]+r*Math.cos(n),O[1]+r*Math.sin(n)],yt=71,yb=219,A=[O[0]+(r-Math.sin(n)*(yt-O[1]))/Math.cos(n),yt],B=[O[0]+(r-Math.sin(n)*(yb-O[1]))/Math.cos(n),yb];
+  circle(...O,r,blue,light);line(100,yt,480,yt);line(100,yb,480,yb);line(A[0]+12,yt-26,B[0]-12,yb+26);line(...O,...A,teal);line(...O,...B,teal);line(...O,...C,grey,true);
+  center(...O);dot(...C);label("C",C[0]+16,C[1]+1);label("A",A[0]+10,yt-13);label("B",B[0]+10,yb+14);label("P",100,yt-13);label("Q",480,yt-13);label("L",100,yb+14);label("M",480,yb+14);break}
+ case "annulusMajor":{
+  const x=280,y=143,R=111,r=55.5;
+  circle(x,y,R,blue,light);
+  ctx.beginPath();ctx.arc(x,y,R,30*Math.PI/180,330*Math.PI/180);ctx.arc(x,y,r,330*Math.PI/180,30*Math.PI/180,true);ctx.closePath();ctx.fillStyle=pale;ctx.fill();ctx.strokeStyle=teal;ctx.lineWidth=2.3;ctx.stroke();
+  circle(x,y,r,blue,"#fff");line(x,y,...pt(x,y,R,-30));line(x,y,...pt(x,y,R,30));arc(x,y,30,-30,30,orange);center(x,y);label("60°",x+42,y,orange);label("21 cm",x-30,y-18);label("42 cm",x+77,y-48);line(x,y,x,y-111,grey,true);label("Shaded angle = 300°",280,269,teal);break}
+ case "notchedRectangle":{
+  const x=165,y=59,w=224,h=149.33,r=h/2,cy=y+r;
+  ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+w,y);ctx.arc(x+w,cy,r,-Math.PI/2,-3*Math.PI/2,true);ctx.lineTo(x,y+h);ctx.closePath();ctx.fillStyle=pale;ctx.fill();ctx.strokeStyle=blue;ctx.lineWidth=2.3;ctx.stroke();
+  line(x+w,y,x+w,y+h,grey,true);dim(x,y-18,x+w,y-18,"21 cm",x+w/2,y-28);dim(x-20,y,x-20,y+h,"14 cm",x-62,cy);label("Shaded region",x+78,cy,teal);label("Cut out",x+w+32,cy,ink,"center",12);label("r = 7 cm",x+w-32,cy+23,ink,"center",12);break}
+ case "rectEquations":{
+  const A=[146,66],B=[414,66],C=[414,191],D=[146,191];path([A,B,C,D],light,blue,true);
+  for(const [p,t,dx,dy] of [[A,"A",-15,-14],[B,"B",15,-14],[C,"C",15,14],[D,"D",-15,14]])label(t,p[0]+dx,p[1]+dy);
+  label("30 cm",280,47);label("14 cm",103,129);label("x+y",280,212);label("x−y",451,129);break}
+ case "parallelogram2018":{
+  const A=[108,145],B=[280,215],C=[452,145],D=[280,75];path([A,B,C,D],light,blue,true);line(...A,...C,teal);line(...B,...D,teal);dot(280,145);
+  for(const [p,t,dx,dy] of [[A,"A(−2, 1)",-25,-20],[B,"B(a, 0)",0,20],[C,"C(4, b)",25,-20],[D,"D(1, 2)",0,-18]])label(t,p[0]+dx,p[1]+dy,ink,"center",13);
+  label("Midpoint",325,162,teal,"center",12);break}
+ case "squareQuadrants":{
+  const x=178,y=38,s=204,r=s/2;path([[x,y],[x+s,y],[x+s,y+s],[x,y+s]],pale,blue,true);
+  arc(x,y,r,0,90,blue,light,"sector");arc(x+s,y,r,90,180,blue,light,"sector");arc(x+s,y+s,r,180,270,blue,light,"sector");arc(x,y+s,r,270,360,blue,light,"sector");
+  label("12 cm",280,258);label("6 cm",x+50,y+16,ink,"center",12);label("Shade",280,140,teal,"center",12);break}
+ case "cylinderCavities":{
+  const x=280,r=77,top=48,base=242;
+  ctx.beginPath();ctx.moveTo(x-r,top);ctx.arc(x,top,r,Math.PI,0,true);ctx.lineTo(x+r,base);ctx.arc(x,base,r,0,Math.PI,true);ctx.closePath();ctx.fillStyle=pale;ctx.fill();ctx.strokeStyle=blue;ctx.lineWidth=2.3;ctx.stroke();
+  line(x-r,top,x+r,top,grey,true);line(x-r,base,x+r,base,grey,true);label("Cavity",x,top+30,ink,"center",12);label("Cavity",x,base-30,ink,"center",12);label("Wood",x,145,teal);dim(x+r+30,top,x+r+30,base,"10 cm",x+r+70,145);label("r = 3.5 cm",x,28);label("Cross-section",x,269,teal);break}
+ case "riverDepression":{
+  const P=[300,55],O=[300,221],A=[134,221],B=[300+166/Math.sqrt(3),221];path([A,P,B],null,blue);line(72,221,487,221);line(...P,...O,grey,true);line(100,55,483,55,grey,true);right(...O,1,-1);label("300 m",267,146);label("45°",P[0]-62,70,orange);label("60°",P[0]+35,78,orange);label("Plane",300,34);label("A",A[0],242);label("O",O[0],242);label("B",B[0],242);label("River width",280,268,teal);break}
+ case "equilateralProof":{
+ const A=[280,38],B=[165,237],C=[395,237],D=[165+230/3,237],E=[280,237];path([A,B,C],light,blue,true);line(...A,...D,teal);line(...A,...E,grey,true);right(...E,1,-1);label("A",280,21);label("B",165,256);label("D",D[0],256);label("E",280,256);label("C",395,256);label("s",198,127);label("BD = s/3",195,220,ink,"center",12);break}
+ case "lighthouseShips":{
+  const O=[125,221],P=[125,61],A=[285,221],B=[125+160*Math.sqrt(3),221];
+  line(65,221,507,221);line(...P,...O);line(...P,...A,teal);line(...P,...B,teal);line(125,61,436,61,grey,true);right(...O,1,-1);
+  label("100 m",84,145);label("45°",180,99,orange);label("30°",204,75,orange);label("O",125,240);label("Near ship",285,241);label("Far ship",B[0],241);dim(A[0],263,B[0],263,"Distance",343,278);break}
  }
  const cap=document.createElement("figcaption");cap.textContent="Original schematic for this question · not to scale";fig.append(canvas,cap);return fig;
 };
