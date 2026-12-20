@@ -3,7 +3,8 @@ import {verifiedQuestions} from "./verified-questions.js";import {researchedQues
 import first from "./exam-set-0.js";
 import second from "./exam-set-1.js";
 import third from "./exam-set-2.js";
-const examQuestions=[...first,...second,...third,...verifiedQuestions,...researchedQuestions,...checked2025Questions,...originalQuestions.map(q=>({...q,sourceType:"Original practice · NCERT-aligned",sourceYear:"",sourceQuestion:"",sourceUrl:""}))].map(q=>{
+import fresh from "./exam-extra.js";
+const examQuestions=[...fresh,...first,...second,...third,...verifiedQuestions,...researchedQuestions,...checked2025Questions,...originalQuestions.map(q=>({...q,sourceType:"Original practice · NCERT-aligned",sourceYear:"",sourceQuestion:"",sourceUrl:""}))].map(q=>{
  const kind=q.kind||(q.sourceUrl?'verified':'original');
  const chapter=q.chapter==='Pair of Linear Equations'?'Pair of Linear Equations in Two Variables':q.chapter;
  const solution=q.solution;
@@ -39,7 +40,7 @@ const seenKey="bm10-exam-last-v2";
 let seen={};try{seen=JSON.parse(localStorage.getItem(seenKey)||'{}')||{}}catch{}
 function available(){
  const cat=$('exam-category').value,c=$('exam-chapter-filter').value,s=$('exam-source-filter').value,u=units[$('exam-unit').value];
- return examQuestions.filter(q=>(cat==='all'||q.marks===Number(cat))&&(c==='all'||q.chapter===c)&&(s==='all'||s===q.kind||(s==='latest'&&q.sourceYear==='2026–27'))&&(!u||u.includes(q.chapter))&&(!$('exam-priority').checked||q.priority));
+ return examQuestions.filter(q=>(cat==='all'||q.marks===Number(cat))&&(c==='all'||q.chapter===c)&&(s==='all'||(s==='new'&&q.fresh)||s===q.kind||(s==='latest'&&q.sourceYear==='2026–27'))&&(!u||u.includes(q.chapter))&&(!$('exam-priority').checked||q.priority));
 }
 function preview(){
  const pool=available(),n=Math.min(pool.length,Number($('exam-count').value));
@@ -57,6 +58,7 @@ function finalise(){let score=0,total=0;const breakdown=selected.map((q,i)=>{con
 $("exam-begin").onclick=begin;$("exam-prev").onclick=()=>{if(at>0){at--;render();}};$("exam-next").onclick=()=>{if(at<selected.length-1){at++;render();}};$("exam-submit").onclick=()=>{if(confirm("Finish the session and reveal the worked solutions?"))finish();};$("exam-cancel").onclick=()=>{if(confirm("End this session without saving a score?")){clearInterval(timer);timer=null;started=0;selected=[];show("exam-setup");}};$("exam-finalise").onclick=finalise;$("exam-print").onclick=()=>window.print();$("exam-again").onclick=()=>{selected=[];show("exam-setup");window.scrollTo({top:0,behavior:"smooth"});};history();
 
 $("exam-chapter-filter").innerHTML='<option value="all">All chapters</option>'+[...new Set(examQuestions.map(q=>q.chapter))].sort().map(c=>'<option value="'+esc(c)+'">'+esc(c)+'</option>').join("");
+if(new URLSearchParams(location.search).get("source")==="new")$("exam-source-filter").value="new";
 const preselected=new URLSearchParams(location.search).get("marks");if(["1","2","3","4","5"].includes(preselected))$("exam-category").value=preselected;
 
 $('exam-unit').innerHTML+='<option value="Algebra">Algebra · 20/80</option>'+Object.entries(units).filter(([u])=>u!=='Algebra').map(([u,[n]])=>'<option value="'+u+'">'+u+' · '+n+'/80</option>').join('');
