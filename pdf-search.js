@@ -28,10 +28,10 @@
     if(at<0)at=0;const start=Math.max(0,at-38),end=Math.min(text.length,start+145);return (start?'…':'')+text.slice(start,end).trim()+(end<text.length?'…':'');
   }
   async function search(ids,query,limit=35){
-    const q=normalize(query);if(!q)return {results:links(ids,'',true),failed:false};
+    const q=normalize(query);if(!q)return {results:[],failed:false};
     const chapters=links(ids,query),hitPages=new Set(chapters.map(x=>x.id+':'+x.page));
     const outcomes=await Promise.allSettled(ids.map(async id=>(await load(id)).flatMap(p=>{
-      if(p.page<=2||hitPages.has(id+':'+p.page))return [];
+      if((p.page<=2&&!id.startsWith("en-"))||hitPages.has(id+':'+p.page))return [];
       const score=matches(p.norm,q);
       if(!score)return [];
       return [{id,page:p.page,title:'Page '+p.page,kind:'text',score,excerpt:excerpt(p.text,query)}];
