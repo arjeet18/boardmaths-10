@@ -196,7 +196,7 @@ const written=[
   "marks": 1,
   "priority": "Reciprocals and signs",
   "difficulty": "Easy",
-  "source": "Oswaal · p. 29 · Q15"
+  "source": "Practice · sum and product of zeroes"
  },
  {
   "id": "written-267",
