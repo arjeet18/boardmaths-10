@@ -11,8 +11,8 @@ triangle:'M3 20L12 4l9 16ZM7 13h10',sigma:'M19 7V4H5l7 8-7 8h14v-3',
 retry:'M3 10a9 9 0 1 1 2 8M3 4v6h6',arrow:'M5 19L19 5M6 5h13v13'}
 const icon=k=>'<svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="'+paths[k]+'"/></svg>'
 const groups=[
-['Study',['home','Home','index'],['pen','Question practice','index.html#practice'],['clock','Daily challenge','daily'],['chart','Performance dashboard','index.html#dashboard'],['retry','My mistakes','mistakes']],
-['Board exam',['file','Mixed exam practice','exam'],['clock','Year-wise PYQs','yearwise-pyqs'],['star','Expected questions','expected-questions'],['stack','Board question vault','vault']],
+['Study',['home','Home','index'],['star','Study desk & bookmarks','index.html#study'],['pen','Question practice','index.html#practice'],['clock','Daily challenge','daily'],['chart','Performance dashboard','index.html#dashboard'],['retry','My mistakes','mistakes']],
+['Board exam',['clock','80-mark mock exam','exam.html#mock'],['file','Mixed exam practice','exam'],['clock','Year-wise PYQs','yearwise-pyqs'],['star','Expected questions','expected-questions'],['stack','Board question vault','vault']],
 ['Revision',['book','PDF library','revision-notes'],['sigma','Formula cards','formulas-expanded'],['pen','Maths notebook','notebook.html?id=real-2']],
 ['Geometry',['triangle','Geometry Studio','geometry-studio'],['book','Proof library','geometry-proof-library'],['pen','Guided geometry PYQs','geometry-pyq-guided'],['chart','Interactive theorems','geometry-interactive'],['triangle','Geometry basics','geometry']],
 ['Project',['arrow','GitHub repository','https://github.com/arjeet18/boardmaths-10']]]
@@ -28,7 +28,7 @@ document.body.prepend(root)
 const dialog=root.querySelector('dialog'),toggle=root.querySelector('button'),input=dialog.querySelector('input'),scroll=dialog.querySelector('.bm-scroll')
 const links=[...dialog.querySelectorAll('a')]
 function current(){
-const key=url=>url.pathname.replace(/\/$/,'/index.html')+(url.pathname.endsWith('exam.html')?url.searchParams.get('marks')||'':url.pathname.endsWith('index.html')||url.pathname.endsWith('/')?url.hash:'')
+const key=url=>url.pathname.replace(/\/$/,'/index.html')+(url.pathname.endsWith('exam.html')?url.searchParams.get('marks')||url.hash:url.pathname.endsWith('index.html')||url.pathname.endsWith('/')?url.hash:'')
 links.forEach(a=>key(new URL(a.href))===key(location)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))
 }
 function filter(){

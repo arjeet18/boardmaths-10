@@ -1,0 +1,11 @@
+.bmTools{scroll-margin-top:78px;padding:clamp(16px,3vw,30px);margin:24px 0 38px;border-radius:20px;background:var(--bm-paper,#fff);color:var(--bm-ink,#14243b);border:1px solid var(--bm-line,#cad6df);box-shadow:var(--bm-shadow);line-height:1.55;overflow-wrap:anywhere}
+.bmTools h2{margin:4px 0 10px}.bmTools .eyebrow,.bmTools a{color:var(--bm-green,#086654);font-weight:700}
+.bmTools button{background:var(--bm-tint,#d8f7ef);color:var(--bm-green,#086654);font-weight:700;cursor:pointer}
+.bmTools details{border-top:1px solid var(--bm-line,#cad6df);padding:14px 0}
+.bmTools summary{font-weight:700;cursor:pointer}
+.bmTools .toolrow,.bmTools #plan{display:flex;gap:12px;flex-wrap:wrap;margin:16px 0;align-items:center}
+.bmTools #plan a{background:var(--bm-tint,#d8f7ef);padding:12px;border-radius:12px;text-decoration:none;flex:1 1 175px}
+.bmTools #saved-items a{flex:1 1 220px}
+#paper-jump{max-width:100%;padding:10px;margin:12px 0;border-radius:10px}
+#save-pdf{min-width:35px}#save-practice,#save-exam{margin-top:10px}
+@media print{.bmTools,#save-practice,#save-exam,#paper-jump{display:none!important}}
