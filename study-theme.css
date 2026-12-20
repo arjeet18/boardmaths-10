@@ -1,0 +1,53 @@
+.bm-theme-toggle{position:fixed;top:14px;right:14px;z-index:10000;width:46px;height:46px;display:grid;place-items:center;border:1px solid #d5dcf0;border-radius:14px;background:#f8f9ff;color:#1c2850;box-shadow:0 3px 12px #0002;padding:0;font:700 1.5rem system-ui;cursor:pointer}.bm-theme-toggle:focus-visible{outline:3px solid #f7b24b;outline-offset:2px}
+body>main>header{padding-inline:52px;min-height:70px;flex-wrap:wrap;align-items:center;overflow-wrap:anywhere}
+body>main>header a{max-width:100%}
+body:not(:has(.reader-chrome)) :is(.bm-theme-toggle,.site-menu-toggle){position:absolute}
+body .reader-header{padding-inline:max(62px,calc((100vw - 1160px)/2));min-height:62px}
+body:has(.reader-chrome) :is(.bm-theme-toggle,.site-menu-toggle){top:8px}
+.site-menu-shell a{color:inherit}
+.site-menu-toggle,.site-menu-close,.bm-theme-toggle{cursor:pointer}
+.site-menu a[aria-current=page]{font-weight:800}
+main :is(article,.lab,.lesson,.proof-card,.guided-card,.practice-card,.diagram-card,.unit-card,.pdf-card,.daycard,.controls>*,.lab>*){min-width:0;overflow-wrap:anywhere}
+main :is(select,input,textarea,svg,canvas){max-width:100%}
+.coverage{overflow-x:auto}
+@media(max-width:600px){
+ body>main{padding-inline:14px}
+ body>main>header{padding:12px 54px;gap:8px;font-size:.85rem}
+ body .reader-header{flex-wrap:wrap;gap:5px;padding-inline:56px}
+ .reader-header .back-link,.reader-header .download{font-size:12px}
+ .reader-header .doc-info{order:3;flex-basis:100%}
+ .reader-header .doc-info span{display:none}
+ .site-menu-toggle{left:7px}.bm-theme-toggle{right:7px}
+ main :is(.hero,.pdf-hero,.lab,.lesson,.proof-card,.guided-card,.practice-card,.diagram-card,article){padding:16px}
+ main .hero h1,main .pdf-hero h1{font-size:1.8rem;overflow-wrap:anywhere}
+ main .lab,main .diagram-grid,main .library-grid,main .pdf-card.featured{grid-template-columns:minmax(0,1fr)}
+ .controls>*{width:100%}
+}
+@media screen{
+ html.bm-dark{--ink:#edf3ff;--muted:#bfd0ea;--line:#435271;--border:#435271;--blue:#b7caff;--bg:#101626;background:#101626;color:#edf3ff}
+ .bm-dark body{background:#101626;color:#edf3ff}
+ .bm-dark :is(.site-menu,.site-menu-close,.site-menu-toggle,.bm-theme-toggle,.reader-header,.reader-chrome,.reader-footer,.toolbar,.status,.error-panel,.pdf-search-panel,.pdf-result,.result-heading,article,.lab,.lesson,.practice-card,.diagram-card,.proof-card,.guided-card,.pdf-card,.daycard,.pick,.weightage,.coverage,.practice-progress,.progress,.pyq-empty,.unit-card,.standard-solution,.doubt-panel,.teaching-steps>li,#scienceShelf>div){background:#1c273d!important;border-color:#40516f!important;color:#f1f5ff!important}
+ .bm-dark :is(.site-menu a:hover,.site-menu a:focus-visible,.pdf-result:hover,.pdf-result:focus-visible,.toolbar button,.button.secondary,.proof-card details,.proof-hint,.proof-result,.diagram-example,.lab details,.lab .math,.rule,.challenge,.notice,.badge,.priority-note,.meta span,.source-note,.priority-reason,.repeat-note,.pyq-card .answer,.pyq-card .reason,.caution,.theorem-clue,.full-proof,.inline-explanation,.step-doubt,.step-tip,.step-connection,.file-meta span,.resource-icon,.resource-notice,.pyq-toolbar button,.save-pyq,#scienceFilters button,.proof-meta span,.unit-card button){background:#293b59!important;color:#f0f5ff!important;border-color:#526884!important}
+ .bm-dark :is(select,input,textarea){background:#111a2c!important;color:#f1f5ff!important;border-color:#637592!important}
+ .bm-dark input::placeholder,.bm-dark textarea::placeholder{color:#b9c9e2}
+ .bm-dark :is(.site-menu-caption,.lesson p,.diagram-card p,.lab p,.practice-card p,.pdf-card p,.chapter-row span,.file-meta,.section-head p,.pdf-result small,.weightage p,.unit-card small,.standard-intro,.copy-status,footer,.page-label,.error-panel p){color:#c8d6ee!important}
+ .bm-dark :is(header a:not(.button),.daycard a:not(.startday),.weightage a,.unit-focus,.resource-type,.pdf-result-page,.proof-card summary,summary,.practice-meta,.standard-solution h3,.standard-steps li::marker,.teaching-steps>li strong,.unit-card strong,.weightage h2,.source-note a,.repeat-note a,.lab output,.chapter-row,.proof-meta,article small){color:#bcd2ff!important}
+ .bm-dark :is(.pdf-card .read-btn,.pdf-action,.daycard .startday,.subjects a,#chapterChoices a,.toolbar #chapters,.button.download,.mark,.num,.save-pyq[aria-pressed=true],#scienceFilters button[aria-pressed=true]){background:#384fa9!important;color:white!important}
+ .bm-dark .coverage .short{color:#ffc894}.bm-dark .coverage .good{color:#86e7c1}
+ .bm-dark :is(.pyq-figure,.guided-figure,main svg,main canvas){background:white;color:#172344;border-radius:10px}
+ .bm-dark .pyq-figure figcaption{color:#243352!important}
+ .bm-dark .notebook{color:#143d82}
+ .bm-dark .solution>summary{background:#344a91;color:white!important}
+ .bm-dark .page-surface button{color:#243352}
+}
+@media print{.site-menu-shell,.bm-theme-toggle{display:none!important}}
+@media screen{
+.bm-dark :is(.guided-head,.theorem-clue p,.full-proof li p,.proof-filters label,.proof-card ol,.practice-card ol,#english>p,#doneCount,.pdf-card details,.inline-explanation,.teaching-steps li,.step-connection,.pyq-card .reason p,.pyq-card .answer p){color:#d4e2ff!important}
+.bm-dark :is(#scienceShelf h3,#scienceShelf a:first-of-type,#englishGrid .resource-type,#chapterChoices summary){color:#c1d6ff!important}
+.bm-dark .pitfall{color:#ffc4a1}
+.bm-dark .notebook{background:repeating-linear-gradient(#182337 0 32px,#334661 32px 33px);color:#edf4ff}
+.bm-dark :is(.handwriting,.paper-heading,.paper-foot){color:#e5efff}
+.bm-dark .step-number{color:#ffa8b3}
+.bm-dark .pyq-card .priority-badge{background:#ffedb2!important;color:#553900!important}
+.bm-dark .site-menu a:focus-visible{outline:2px solid #c9d2ff}
+}
