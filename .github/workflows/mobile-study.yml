@@ -1,0 +1,23 @@
+name: Mobile study checks
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  mobile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /qa/
+          sparse-checkout-cone-mode: false
+      - run: npm install --prefix qa --ignore-scripts --no-audit --no-fund playwright-core@1.55.0
+      - run: |
+          python3 -m http.server 8080 --bind 127.0.0.1 &
+          node qa/mobile.cjs
