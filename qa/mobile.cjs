@@ -11,16 +11,19 @@ p.on('pageerror',e=>issues.push(p.url()+' '+e.message))
 for(const theme of ['light','dark']){
  await p.emulateMedia({colorScheme:theme})
  for(const page of 'index exam daily vault notebook mistakes formulas-expanded geometry geometry-studio geometry-interactive geometry-proof-library geometry-pyq-guided expected-questions yearwise-pyqs revision-notes pdf-reader'.split(' ')){
- await p.goto(base+page+'.html'+(page==='notebook'?'?id=written-1':''),{waitUntil:'domcontentloaded'})
+ try{
+ await p.goto(base+page+'.html'+(page==='notebook'?'?id=written-1':''),{waitUntil:'load',timeout:15000})
  const info=await p.evaluate(()=>({dark:document.documentElement.classList.contains('bm-dark'),width:document.documentElement.scrollWidth,view:innerWidth,content:document.body.innerText.length}))
  console.log(page,theme,info)
  if(info.width>info.view+2||info.dark!==(theme==='dark')||info.content<20)issues.push(page+' '+JSON.stringify(info))
- await p.locator('.site-menu-toggle').click({timeout:4000})
- await p.locator('#site-menu input').fill('geometry')
+ await p.locator('.site-menu-toggle').tap({timeout:4000})
+ await p.locator('#site-menu input').fill('geometry',{timeout:1800})
  assert(await p.locator('#site-menu a[href="./geometry-studio.html"]').isVisible())
  await p.keyboard.press('Escape')
+ }catch(e){issues.push(page+' '+theme+' '+e.message.slice(0,90));console.log('issue',page,await p.evaluate(()=>[document.querySelector('dialog')?.open,document.querySelector('dialog input')?.getBoundingClientRect().width]))}
  }
 }
+console.log('layout results',issues)
 await p.goto(base+'index.html')
 await p.locator('#offline-btn').evaluate(b=>b.closest('details').open=true)
 await p.locator('#offline-btn').click()
