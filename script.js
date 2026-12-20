@@ -10,8 +10,26 @@ const save=()=>{try{localStorage.setItem(key,JSON.stringify(progress));}catch{}d
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 $("chapter").innerHTML='<option value="all">All chapters</option>'+chapters.map(c=>'<option value="'+esc(c)+'">'+esc(c)+'</option>').join("");
 function stats(){const valid=Object.entries(progress).filter(([id,v])=>questions.some(q=>q.id===id)&&v&&Number.isInteger(v.choice));$("total").textContent=questions.length;$("attempted").textContent=valid.length;$("accuracy").textContent=valid.length?Math.round(valid.filter(([id,v])=>questions.find(q=>q.id===id).answer===v.choice).length/valid.length*100)+"%":"—";}
+const resumeKey='bm10-last-practice';
+const resumeLink=$('resume-link');
+function updateResume(q){
+ if(!resumeLink)return;
+ resumeLink.hidden=!q;
+ if(!q)return;
+ resumeLink.href='./index.html?id='+encodeURIComponent(q.id)+'#practice';
+ resumeLink.querySelector('small').textContent=q.chapter+' · '+q.question.slice(0,90)+(q.question.length>90?'…':'');
+}
+try{const last=localStorage.getItem(resumeKey);updateResume(questions.find(q=>q.id===last))}catch{}
+function rememberQuestion(){
+ const q=filtered[index];if(!q)return;
+ updateResume(q);
+ try{localStorage.setItem(resumeKey,q.id)}catch{}
+}
+let target=new URLSearchParams(location.search).get('id');
+const initial=questions.find(q=>q.id===target);
+if(initial)$('chapter').value=initial.chapter;
 function filter(){filtered=questions.filter(q=>(!$("priority").checked||q.priority)&&($("chapter").value==="all"||q.chapter===$("chapter").value)&&($("difficulty").value==="all"||q.difficulty===$("difficulty").value));$("jump").innerHTML=filtered.map((q,i)=>'<option value="'+i+'">'+(q.priority?'★ ':'')+(i+1)+' · '+(q.written?q.marks+'m':'MCQ')+'</option>').join('');
-$("jump").disabled=!filtered.length;index=0;const target=new URLSearchParams(location.search).get("id");if(target){const found=filtered.findIndex(q=>q.id===target);if(found>=0)index=found;}selected=null;showHint=false;showSolution=false;render();}
+$("jump").disabled=!filtered.length;index=0;if(target){const found=filtered.findIndex(q=>q.id===target);if(found>=0)index=found;target=null;}selected=null;showHint=false;showSolution=false;render();}
 function render(){stats();$("jump").value=String(index);$("count").textContent=filtered.length?("Question "+(index+1)+" of "+filtered.length+" • "+filtered.length+" in this selection"):"No questions in this selection.";$("prev").disabled=index===0;$("next").disabled=index>=filtered.length-1;
 if(!filtered.length){$("question-card").innerHTML="<h3>No questions available</h3><p>Try another difficulty or turn off Priority only.</p>";return;}
 const q=filtered[index],saved=progress[q.id];const answered=selected!==null||Boolean(saved);const choice=selected??saved?.choice;
@@ -20,5 +38,7 @@ addFigure(q,$("question-card").querySelector("h3"));
 $("question-card").querySelectorAll("[data-choice]").forEach(b=>b.addEventListener("click",()=>{if(answered&&!q.written)return;selected=Number(b.dataset.choice);recordMistake(q.id,selected===q.answer);if(q.written||!progress[q.id]){progress[q.id]={choice:selected};save();}render();}));
 $("hint").onclick=()=>{showHint=!showHint;render();};$("solution").onclick=()=>{showSolution=!showSolution;render();};
 }
-function move(n){index+=n;selected=null;showHint=false;showSolution=false;render();$("question-card").scrollIntoView({behavior:"smooth",block:"center"});}
-$("priority").onchange=filter;$("jump").onchange=()=>move(Number($("jump").value)-index);$("prev").onclick=()=>move(-1);$("next").onclick=()=>move(1);$("chapter").onchange=filter;$("difficulty").onchange=filter;$("reset").onclick=()=>{if(confirm("Clear your saved practice progress on this device?")){progress={};save();selected=null;render();}};filter();
+function move(n){index+=n;rememberQuestion();selected=null;showHint=false;showSolution=false;render();$("question-card").scrollIntoView({behavior:"smooth",block:"center"});}
+$("question-card").addEventListener("click",rememberQuestion,true);
+for(const id of ["priority","chapter","difficulty"])$(id).addEventListener("change",()=>queueMicrotask(rememberQuestion));
+$("priority").onchange=filter;$("jump").onchange=()=>move(Number($("jump").value)-index);$("prev").onclick=()=>move(-1);$("next").onclick=()=>move(1);$("chapter").onchange=filter;$("difficulty").onchange=filter;$("reset").onclick=()=>{if(confirm("Clear your saved practice progress on this device?")){progress={};try{localStorage.removeItem(resumeKey)}catch{}updateResume(null);save();selected=null;render();}};filter();
