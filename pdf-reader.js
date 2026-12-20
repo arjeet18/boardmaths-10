@@ -2,7 +2,9 @@ const cfgs=window.boardMathsPdfCatalog||[];
 const params=new URLSearchParams(location.search),cfg=cfgs.find(d=>d.id===params.get('doc')),nav=window.boardMathsPdfNavigation?.[cfg?.id],search=window.boardMathsSearch;
 const $=id=>document.getElementById(id), status=$('sourceStatus'),toolbar=$('toolbar'),stack=$('pageStack'),embedded=$('embedded'),download=$('download'),errorPanel=$('error'),directLink=$('directLink'),chrome=$('readerChrome'),area=$('readingArea');
 let pdf,pageNumber=1,zoom=1,sourceUrl='',slots=[],active=0,desired=[],scrollFrame=0,resizeTimer,lastWidth=0,layoutZoom=0,searchToken=0,searchTimer;
-function setStatus(s){status.textContent=s}
+function syncChrome(){document.documentElement.style.setProperty('--reader-chrome-height',chrome.offsetHeight+'px')}
+new ResizeObserver(syncChrome).observe(chrome);
+function setStatus(s){status.textContent=s;syncChrome()}
 function showError(message,url){errorPanel.hidden=false;$('errorMessage').textContent=message;if(url){directLink.href=url;directLink.hidden=false}setStatus('PDF could not be displayed')}
 function remember(){if(!cfg)return;try{localStorage.setItem('bm10-pdf-page:'+cfg.id,String(pageNumber))}catch{}try{const u=new URL(location.href);u.searchParams.set('page',String(pageNumber));history.replaceState(null,'',u)}catch{}}
 function initialPage(){let p=Number(params.get('page'));if(!(p>0)){try{p=Number(localStorage.getItem('bm10-pdf-page:'+cfg.id))}catch{}}return Number.isInteger(p)&&p>0?p:1}
@@ -82,9 +84,10 @@ async function boot(){
   const pdfjs=await import('./vendor/pdfjs/pdf.min.mjs');pdfjs.GlobalWorkerOptions.workerSrc=new URL('./vendor/pdfjs/pdf.worker.min.mjs',import.meta.url).href;
   const loading=pdfjs.getDocument({url:sourceUrl,rangeChunkSize:131072,disableAutoFetch:true,disableStream:true,isEvalSupported:false});
   loading.onProgress=({loaded,total})=>{if(!pdf)setStatus(total?'Loading hosted PDF… '+Math.min(100,Math.round(loaded/total*100))+'%':'Loading hosted PDF…')};
-  pdf=await loading.promise;pageNumber=Math.min(pdf.numPages,initialPage());await buildSlots();toolbar.hidden=false;setStatus('Scroll to read · Search any chapter or topic');layout(true);
+  pdf=await loading.promise;pageNumber=Math.min(pdf.numPages,initialPage());await buildSlots();toolbar.hidden=false;syncChrome();setStatus('Scroll to read · Search any chapter or topic');layout(true);
  }catch(e){console.warn(e);pageNumber=initialPage();nativeFallback('Using your browser’s built-in PDF viewer.')}
 }
+for(const id of ['prev','next','zoomOut','zoomIn','fit','fullscreen','chapters'])$(id).addEventListener('mousedown',e=>e.preventDefault());
 $('prev').onclick=()=>jump(pageNumber-1);$('next').onclick=()=>jump(pageNumber+1);$('pageInput').addEventListener('change',()=>jump(Number($('pageInput').value)));$('pageInput').addEventListener('keydown',e=>{if(e.key==='Enter'){jump(Number(e.currentTarget.value));e.currentTarget.blur()}});
 $('zoomOut').onclick=()=>changeZoom(.82);$('zoomIn').onclick=()=>changeZoom(1.22);$('fit').onclick=()=>{zoom=1;layout(true);setStatus('Scroll to read · Fit width')};
 if(document.documentElement.requestFullscreen){$('fullscreen').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{}}}else $('fullscreen').hidden=true;
