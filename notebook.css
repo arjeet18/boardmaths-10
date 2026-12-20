@@ -48,3 +48,33 @@
 .paper-inner .step-number{line-height:45px}
 .paper-inner .step-deep{line-height:1.6}
 @media(max-width:760px){.paper-inner .step-writing{font-size:.94rem;line-height:45px}.paper-inner .step-number{line-height:45px}}
+
+/* Keep long proofs and feedback within the available column. */
+.notebook-main :is(.paper,.teacher-panel,.paper-top,.scratch-header>div,.scratch-tools,.notebook-intro){min-width:0;overflow-wrap:anywhere}
+.notebook-main .paper-top{flex-wrap:wrap;line-height:1.55}
+.notebook-main .paper-bottom{position:static;text-align:right;margin-top:20px;line-height:1.5}
+.notebook-page .notebook-nav{padding-right:max(76px,calc((100vw - 1120px)/2))}
+.notebook-main .paper-inner .step-help-guide{font-size:.9rem}
+@media(max-width:760px){
+ .notebook-main .notebook-layout{grid-template-columns:minmax(0,1fr)}
+ .notebook-main{padding-inline:12px}
+ .notebook-main .paper{padding-inline:32px 12px}
+ .notebook-main .paper:before{left:21px}
+ .notebook-main .paper-inner .step-writing{font-size:1rem}
+}
+@media screen{
+ html.bm-dark .notebook-main .paper{background:repeating-linear-gradient(to bottom,#182337 0 44px,#334661 44px 45px)!important}
+ html.bm-dark .notebook-main .paper:before{background:#bd718a}
+ html.bm-dark .notebook-main :is(.teacher-panel,.scratch-section,.notebook-intro){background:#1c2539!important;color:#f2f5ff!important}
+ html.bm-dark .notebook-main .notebook-intro{padding:16px;border-radius:16px}
+ html.bm-dark .notebook-main :is(.teacher-panel,.scratch-section,.notebook-intro) :is(h1,h2,p,label){color:#edf3ff}
+ html.bm-dark .notebook-main .paper :is(.paper-inner,.step-writing,.given,h2){color:#f1f6ff!important}
+ html.bm-dark .notebook-main .paper :is(.paper-top,.paper-bottom,.step-number,.step-help-guide){color:#c3d8ff!important}
+ html.bm-dark .notebook-main .paper .step-deep{background:#362e22;color:#fff2cd!important;border-color:#ffc86a}
+ html.bm-dark .notebook-main .paper .answer-box{background:#103a35;color:#bcffdc!important;border-color:#52d5a1}
+ html.bm-dark .notebook-main .pyq-figure figcaption{color:#18314f!important}
+ html.bm-dark .notebook-main button:disabled{opacity:.75}
+}
+@media print{
+ html.bm-dark .notebook-main .paper :is(.paper-inner,.paper-top,.paper-bottom,.step-writing,.step-number,.given,.step-deep,.answer-box,h2){color:#172942!important;background:white!important}
+}
