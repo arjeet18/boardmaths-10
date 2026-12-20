@@ -79,6 +79,7 @@ async function boot(){
  if(!cfg){showError('Choose a resource from the PDF library.');return}
  if(cfg.series){document.querySelector('.back-link').href='revision-notes.html#challenge75';$('pdfSearch').placeholder='Search chapter or day…'}
  if(cfg.id.startsWith('study')){document.querySelector('.back-link').href='revision-notes.html#'+(cfg.subject==='Science'?'science':'maths');$('chapters').textContent='Topics ▾'}
+ if(cfg.id==='pwcomic'){document.querySelector('.back-link').href='revision-notes.html#comics';$('pdfSearch').placeholder='Search chapters or selected topics…'}
  if(cfg.subject==='English')document.querySelector('.back-link').href='revision-notes.html#english';
  $('docTitle').textContent=cfg.title;document.title=cfg.title+' | BoardMaths 10';
  if(!await isHosted()){externalFallback();return}sourceUrl=cfg.path;download.href=cfg.path;download.setAttribute('download',cfg.path.split('/').pop());download.hidden=false;
