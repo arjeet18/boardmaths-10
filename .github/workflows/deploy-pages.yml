@@ -35,11 +35,15 @@ jobs:
           echo "30ccf4571e3d3a900a68597114433903a4a38b63ccdd29299b6417401b2bca4f  pdfs/sst-75.pdf" | sha256sum --check -
           cat pdf-source/English-part-*.bin > pdfs/english75-75.pdf
           echo "7682001e16697c35648a3e51bd51590b70daa0dfbc4228bfe0f3a69299966b6a  pdfs/english75-75.pdf" | sha256sum --check -
+          cat pdf-source/notes/part-*.bin > "$RUNNER_TEMP/notes.tar"
+          echo "23d37abcc823d4d2c6bbfcfc13bc4af1d6131ad3b5f0e9c743e8bb7d977bbbe3  $RUNNER_TEMP/notes.tar" | sha256sum --check -
+          tar -xf "$RUNNER_TEMP/notes.tar"
           rm -rf pdf-source
           python3 - <<'PY'
           import json
           from pathlib import Path
           names = {"english75":"english75-75.pdf","science":"science-75.pdf","sst":"sst-75.pdf","challenge": "75-days-challenge.pdf", "revision": "quick-revision-notes.pdf", "concept": "concept-sheet.pdf", "formulas": "all-maths-formulas.pdf"}
+          names.update({f"study{i}": f"study{i}.pdf" for i in range(17)})
           manifest = {}
           for key, name in names.items():
               p = Path("pdfs") / name
