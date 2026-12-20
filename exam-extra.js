@@ -767,8 +767,8 @@ export default [
   ],
   "kind": "original",
   "fresh": true,
-  "priority": true,
-  "sourceType": "Original board-style practice"
+  "priority": false,
+  "sourceType": "Extension · practise √2, √3 and √5 first"
  },
  {
   "id": "plus-3-1",

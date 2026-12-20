@@ -14,6 +14,13 @@ for(const width of [320,360,412])for(const theme of ['light','dark']){
  for(const page of 'index exam daily vault notebook mistakes formulas-expanded geometry geometry-studio geometry-interactive geometry-proof-library geometry-pyq-guided expected-questions yearwise-pyqs revision-notes pdf-reader'.split(' ')){
  try{
  await p.goto(base+page+'.html'+(page==='notebook'?'?id=written-1':''),{waitUntil:'load',timeout:15000})
+ if(page==='formulas-expanded'){
+ const scope=p.locator('#scope')
+ for(const [val,n] of [['core',73],['extra',11],['all',84]]){
+ await scope.selectOption(val,{timeout:2000})
+ assert((await p.locator('#position').innerText()).endsWith('of '+n))
+ }
+ }
  const info=await p.evaluate(()=>({dark:document.documentElement.classList.contains('bm-dark'),width:document.documentElement.scrollWidth,view:innerWidth,content:document.body.innerText.length}))
  console.log(page,theme,info)
  if(info.width>width+2||info.dark!==(theme==='dark')||info.content<20)issues.push(page+' '+JSON.stringify(info))
