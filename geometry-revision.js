@@ -25,9 +25,17 @@ R:['Radius OT and tangent PT meet at T','M91 84V146H274Z M91 134H103V146','O80,8
 C:['Tangents PA and PB with radii OA and OB and chord AB','M100 95L125.2 27.55L305.714 95L125.2 162.45Z M100 95H305.714 M125.2 27.55V162.45','O87,100 A127,19 B127,180 P313,100',100,95,72],
 I:['Incircle touches AB at F, BC at D and CA at E','M75 32V152H235Z','A68,25 B64,166 C246,165 F61,117 D115,171 E147,71',115,112,40]
 }
-function diagram(f){
+function diagram(f,title){
+const givens={
+'Tangent length':[[158,64,'25 cm'],[112,114,'7 cm']],
+'Angle at the centre':[[255,89,'64°']],
+'Read a ratio':[[85,62,'3'],[47,133,'2']],
+'Perimeter scale':[[28,101,'8'],[158,82,'12']]
+}
+const notes=(givens[title]||[]).map(([x,y,v])=>'<text x="'+x+'" y="'+y+'" fill="#075c58" stroke="white" stroke-width="3" paint-order="stroke" font-size="13" text-anchor="middle">'+v+'</text>').join('')
+
 const [alt,d,labels,x,y,r]=figures[f]
-return '<svg role="img" aria-label="'+alt+'" viewBox="0 0 326 190">'+(r?'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#e2f4ff" stroke="#147572" stroke-width="2"/>':'')+'<path d="'+d+'" fill="none" stroke="#3449a2" stroke-width="2.3"/>'+labels.split(' ').map(t=>'<text x="'+t.slice(1).split(',')[0]+'" y="'+t.split(',')[1]+'" text-anchor="middle" fill="#172554">'+t[0]+'</text>').join('')+'</svg>'
+return '<svg role="img" aria-label="'+alt+'" viewBox="0 0 326 190">'+(r?'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#e2f4ff" stroke="#147572" stroke-width="2"/>':'')+'<path d="'+d+'" fill="none" stroke="#3449a2" stroke-width="2.3"/>'+labels.split(' ').map(t=>'<text x="'+t.slice(1).split(',')[0]+'" y="'+t.split(',')[1]+'" text-anchor="middle" fill="#172554">'+t[0]+'</text>').join('')+notes+'</svg>'
 }
 const root=document.querySelector('#priority').attachShadow({mode:'open'})
 const syncTheme=()=>root.host.toggleAttribute('night',document.documentElement.classList.contains('bm-dark'))
@@ -61,7 +69,7 @@ const r=list[i],count=s=>rows.filter(x=>state[x.id]===s).length
 root.querySelector('progress').value=count('done')
 root.querySelector('#score').textContent=count('done')+' / 16 solved · '+count('review')+' to review · '+(persistent?'Saved on this device':'Session only')
 if(!r){task.innerHTML='<p>No questions in this selection.</p><footer><button>Show all 16</button></footer>';task.querySelector('button').onclick=()=>{set.selectedIndex=1;chapter.selectedIndex=marks.selectedIndex=i=0;render()};return}
-task.innerHTML=`<article><div><small>${r.star?'★ ':''}${r.topic} · ${r.m} mark${r.m==='1'?'':'s'} · ${i+1} of ${list.length}</small><h3>${r.title}</h3><p>${r.q}</p></div><figure>${diagram(r.fig)}Sketch only · use the given values</figure></article>
+task.innerHTML=`<article><div><small>${r.star?'★ ':''}${r.topic} · ${r.m} mark${r.m==='1'?'':'s'} · ${i+1} of ${list.length}</small><h3>${r.title}</h3><p>${r.q}</p></div><figure>${diagram(r.fig,r.title)}Sketch only · use the given values</figure></article>
 <details><summary>Need a hint?</summary>${r.h}</details><details><summary>Worked solution</summary><ol>${r.steps.map(s=>'<li>'+s+'</li>').join('')}</ol></details>
 <footer><button ${i?'':'disabled'}>← Previous</button><button aria-pressed="${state[r.id]==='review'}">Review later</button><button aria-pressed="${state[r.id]==='done'}">✓ Solved</button><button class="next">${i+1===list.length?'Back to first':'Next →'}</button></footer>`
 const [prev,review,done,next]=task.querySelectorAll('button')

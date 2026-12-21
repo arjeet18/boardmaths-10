@@ -21,7 +21,7 @@ for(const width of [320,360,412])for(const theme of ['light','dark']){
  assert((await p.locator('#position').innerText()).endsWith('of '+n))
  }
  await p.selectOption('#mode','examples')
- assert.equal(await p.locator('#position').innerText(),'Card 1 of 16')
+ assert.equal(await p.locator('#position').innerText(),'Card 1 of 100')
  await p.fill('#find-card','reciprocal zeroes')
  assert.equal(await p.locator('#position').innerText(),'Card 1 of 1')
  await p.click('#flip',{timeout:3000})

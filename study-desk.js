@@ -71,14 +71,19 @@ if($('study')){
  location.reload()
  }catch{$('backup-msg').textContent='Could not restore. Check the backup format and storage space.'}
  }
+ if(location.hash==='#offline')$('offline').open=true
+ if('caches' in window)caches.match('./exam.html',{cacheName:'boardmaths-practice-2'}).then(ok=>{if(ok)$('offline-msg').textContent='Study pack saved in this browser.'}).catch(()=>{})
  $('offline-btn').onclick=async()=>{
  const msg=$('offline-msg');msg.textContent='Saving practice files…'
  try{
- const reg=await navigator.serviceWorker.register('./practice-offline.js')
+ const reg=await navigator.serviceWorker.register('./practice-offline.js',{updateViaCache:'none'})
+ if(!reg.installing)await reg.update()
  const worker=reg.installing||reg.waiting
  if(worker)await new Promise((ok,fail)=>{const check=()=>{if(worker.state==='activated')ok();if(worker.state==='redundant')fail()};worker.addEventListener('statechange',check);check()})
  await navigator.serviceWorker.ready
- msg.textContent='Ready. Bookmark this homepage to practise offline.'
+ const cache=await caches.open('boardmaths-practice-2')
+ if(!(await cache.match('./exam.html')))throw Error()
+ msg.textContent='Ready. Bookmark this homepage and open it in the same browser offline.'
  }catch{msg.textContent='Offline setup failed. Check your connection and browser storage.'}
  }
 }
