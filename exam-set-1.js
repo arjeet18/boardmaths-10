@@ -564,7 +564,7 @@ export default [
  {
   "id": "paper-56",
   "chapter": "Surface Areas and Volumes",
-  "marks": 3,
+  "marks": 5,
   "question": "A model is a cylinder with two cones attached at its ends. Its diameter is 3 cm, total length 12 cm and each cone has height 2 cm. Find the volume of air inside.",
   "solution": [
    "Radius r=3/2=1.5 cm.",
@@ -574,7 +574,7 @@ export default [
    "Total volume=21π=66 cm³ using π=22/7."
   ],
   "why": "Add the volumes of the three solids, using the same radius throughout.",
-  "sourceType": "Solved Papers · Delhi · PDF p. 4",
+  "sourceType": "Paper 30/4/1 · Solved Papers · Delhi · PDF p. 4",
   "sourceYear": "2023",
   "sourceQuestion": "34",
   "kind": "paper",

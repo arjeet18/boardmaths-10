@@ -12,9 +12,9 @@ export default [
    "This contradicts gcd(a,b)=1. Thus √5 is irrational."
   ],
   "why": "A prime dividing a square must divide the original integer. This forces both numerator and denominator to have factor 5, contradicting lowest terms.",
-  "sourceType": "Solved Papers · Delhi · PDF p. 4",
+  "sourceType": "Paper 30/4/1 · Solved Papers · Delhi · PDF p. 4",
   "sourceYear": "2023",
-  "sourceQuestion": "27(a)",
+  "sourceQuestion": "27",
   "kind": "paper",
   "priority": true
  },
@@ -1455,9 +1455,9 @@ export default [
    "Therefore H=28 m."
   ],
   "why": "Use the lower right triangle to find horizontal distance, then the upper triangle to find the extra tower height.",
-  "sourceType": "Solved Papers · Delhi · PDF p. 4",
+  "sourceType": "Paper 30/4/1 · Solved Papers · Delhi · PDF p. 4",
   "sourceYear": "2023",
-  "sourceQuestion": "37(b)",
+  "sourceQuestion": "32(b)",
   "kind": "paper",
   "priority": true,
   "diagram": "buildingTower"
@@ -1514,9 +1514,9 @@ export default [
    "Using √3=1.73, distance=50×1.73=86.5 m."
   ],
   "why": "The 30° car is farther away than the 60° car; subtract their distances from the same tower.",
-  "sourceType": "Solved Papers · Delhi · PDF p. 4",
+  "sourceType": "Paper 30/4/1 · Solved Papers · Delhi · PDF p. 4",
   "sourceYear": "2023",
-  "sourceQuestion": "37(a)",
+  "sourceQuestion": "32(a)",
   "kind": "paper",
   "priority": false,
   "diagram": "towerCars"
