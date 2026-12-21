@@ -16,10 +16,16 @@ for(const width of [320,360,412])for(const theme of ['light','dark']){
  await p.goto(base+page+'.html'+(page==='notebook'?'?id=written-1':''),{waitUntil:'load',timeout:15000})
  if(page==='formulas-expanded'){
  const scope=p.locator('#scope')
- for(const [val,n] of [['core',73],['extra',11],['all',84]]){
+ for(const [val,n] of [['core',89],['extra',11],['all',100]]){
  await scope.selectOption(val,{timeout:2000})
  assert((await p.locator('#position').innerText()).endsWith('of '+n))
  }
+ await p.selectOption('#mode','examples')
+ assert.equal(await p.locator('#position').innerText(),'Card 1 of 16')
+ await p.fill('#find-card','reciprocal zeroes')
+ assert.equal(await p.locator('#position').innerText(),'Card 1 of 1')
+ await p.click('#flip',{timeout:3000})
+ assert((await p.locator('#steps').innerText()).includes('15/4'))
  }
  const info=await p.evaluate(()=>({dark:document.documentElement.classList.contains('bm-dark'),width:document.documentElement.scrollWidth,view:innerWidth,content:document.body.innerText.length}))
  console.log(page,theme,info)
